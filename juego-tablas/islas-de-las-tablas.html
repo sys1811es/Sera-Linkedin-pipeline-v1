@@ -573,22 +573,32 @@ async function initDb(){
     if(!window.claude||typeof window.claude.use!=='function') return;
     const db=await window.claude.use('db'); if(!db) return;
     S.db=db;
-    const snap=await Promise.race([db.collection('jugadores').get(), new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),10000))]);
-    let changed=false; const remote=new Set();
-    for(const d of snap.docs){
-      const r=d.data(); if(!r||!r.id) continue; remote.add(d.id);
-      const l=S.players[d.id];
-      const busy=cur&&cur.id===d.id&&(screen==='play'||!$('#modal').hidden);
-      if(!l||((r.updated||0)>(l.updated||0)&&!busy)){
-        S.players[d.id]=normalize(clone(r)); changed=true;
-        if(cur&&cur.id===d.id) cur=S.players[d.id];
-      } else if((l.updated||0)>(r.updated||0)) S.pending.add(d.id);
-    }
-    for(const id in S.players) if(!remote.has(id)) S.pending.add(id);
-    saveLocal();
-    if(S.pending.size) flush();
-    if(changed) refresh();
+    let synced=false;
+    db.collection('jugadores').onSnapshot(snap=>{
+      const remote=applyRemote(snap.docs);
+      if(!synced&&!snap.metadata.fromCache){
+        synced=true;
+        for(const id in S.players) if(!remote.has(id)) S.pending.add(id);
+        if(S.pending.size) flush();
+      }
+    },()=>{});
   }catch(e){}
+}
+function applyRemote(docs){
+  let changed=false; const remote=new Set();
+  for(const d of docs){
+    const r=d.data(); if(!r||!r.id) continue; remote.add(d.id);
+    const l=S.players[d.id];
+    const busy=cur&&cur.id===d.id&&(screen==='play'||!$('#modal').hidden);
+    if(!l||((r.updated||0)>(l.updated||0)&&!busy)){
+      S.players[d.id]=normalize(clone(r)); changed=true;
+      if(cur&&cur.id===d.id) cur=S.players[d.id];
+    } else if((l.updated||0)>(r.updated||0)&&!S.writing.has(d.id)) S.pending.add(d.id);
+  }
+  saveLocal();
+  if(S.pending.size) flush();
+  if(changed) refresh();
+  return remote;
 }
 function refresh(){
   if(screen==='players') renderPlayers();
