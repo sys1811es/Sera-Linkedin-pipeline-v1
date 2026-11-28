@@ -528,9 +528,18 @@ const START=['¡Tú puedes!','¡Vamos allá!','¡A por ellas!','¡Estoy contigo!
 const PET_TALK=['¡Me encanta jugar contigo!','¿Sabías que 7 × 8 = 56? ¡5, 6, 7, 8!','¡Ji, ji! ¡Cosquillas no!','¡Juntos vamos a por todas las islas!','Cuantas más aciertas, más grande me hago.','¿Abrimos un huevo? ¡Quiero amigos!','El orden no importa: 3 × 8 es igual que 8 × 3.','Por 10 es facilísimo: le pones un 0 detrás.'];
 
 /* ================= guardado ================= */
+// Cada perfil tiene una base fija (perfiles/<id>) y un aporte por dispositivo (aportes/<id>.<dispositivo>).
+// Cada dispositivo solo escribe su propio aporte y el juego los suma: se puede jugar en dos a la vez sin pisarse.
 const LS_KEY='islas-tablas-v1';
-const S={players:{},lastId:null,db:null,pending:new Set(),writing:new Set(),timer:0,retries:0,readOnly:false,parentOk:false};
+const S={players:{},sync:{},remoteBase:{},remoteAportes:{},remoteV1:{},deleted:{},lastId:null,dev:null,db:null,synced:false,readOnly:false,
+  pendingBase:new Set(),dirty:new Set(),pendingDel:new Set(),writing:new Set(),timer:0,retries:0,parentOk:false};
 let cur=null, screen='players', R=null, raf=0, H=null, NEW=null, RSEL=new Set();
+const CNT=['coins','xp','eggs'];
+const SCNT=['ans','ok','ms','rounds','play','perfect','fast','hatched','missions'];
+const PREFS=['comp','name','avatar','sound','voice'];
+const getPref=(p,k)=>(k==='sound'||k==='voice')?p.set[k]:p[k];
+const setPref=(p,k,v)=>{ if(k==='sound'||k==='voice') p.set[k]=v; else p[k]=v; };
+const rid=pre=>pre+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 function defaults(){return{v:1,coins:0,xp:0,isl:{},facts:{},pets:{},comp:null,eggs:0,medals:{},best:{rayo:0},days:[],daily:null,
   stats:{ans:0,ok:0,ms:0,rounds:0,play:0,maxCombo:0,perfect:0,fast:0,hatched:0,missions:0,bestStreak:0},set:{sound:true,voice:false}};}
@@ -544,66 +553,190 @@ function normalize(p){
   if(!p.comp||!p.pets[p.comp]||!PET[p.comp]){ p.comp=Object.keys(p.pets).find(id=>PET[id])||'gato'; if(!p.pets[p.comp]) p.pets[p.comp]={n:1,xp:0}; }
   return p;
 }
-function loadLocal(){
-  try{ const raw=localStorage.getItem(LS_KEY); if(raw){ const d=JSON.parse(raw); S.players=d.players||{}; S.lastId=d.lastId||null; } }catch(e){}
-  for(const id in S.players){ if(!S.players[id]||!S.players[id].id){ delete S.players[id]; continue; } normalize(S.players[id]); }
+function emptyContrib(pid,dev){ return{pid,dev:dev||S.dev,seq:0,t:0,c:{},m:{},isl:{},medals:{},days:[],pets:{},facts:{},daily:null,prefs:{}}; }
+function fixContrib(x,pid){ const e=emptyContrib(pid); for(const k in e) if(x[k]==null&&k!=='daily') x[k]=e[k]; return x; }
+// Añade a un aporte lo que ha cambiado del estado "a" al estado "b"
+function addDiff(m,a,b,t){
+  let ch=false;
+  const add=(o,k,d)=>{ if(d){ o[k]=(o[k]||0)+d; ch=true; } };
+  for(const k of CNT) add(m.c,k,(b[k]||0)-(a[k]||0));
+  for(const k of SCNT) add(m.c,k,(b.stats[k]||0)-(a.stats[k]||0));
+  const mx=(k,x,y)=>{ if(y>x&&y>(m.m[k]||0)){ m.m[k]=y; ch=true; } };
+  mx('maxCombo',a.stats.maxCombo,b.stats.maxCombo); mx('bestStreak',a.stats.bestStreak,b.stats.bestStreak); mx('rayo',a.best.rayo,b.best.rayo);
+  for(const k in b.isl){ const y=b.isl[k]||0; if(y>(a.isl[k]||0)&&y>(m.isl[k]||0)){ m.isl[k]=y; ch=true; } }
+  for(const id in b.medals) if(!a.medals[id]&&!m.medals[id]){ m.medals[id]=b.medals[id]; ch=true; }
+  for(const d of b.days) if(!a.days.includes(d)&&!m.days.includes(d)){ m.days.push(d); ch=true; }
+  for(const id in b.pets){ const y=b.pets[id], x=a.pets[id]||{n:0,xp:0}, dn=(y.n||0)-(x.n||0), dx=(y.xp||0)-(x.xp||0);
+    if(dn||dx){ const q=m.pets[id]||(m.pets[id]={n:0,xp:0}); q.n+=dn; q.xp+=dx; ch=true; } }
+  for(const k in b.facts){ const y=b.facts[k], x=a.facts[k]||{c:0,w:0,l:0,k:0,ms:0,t:0};
+    if(y.t!==x.t||y.c!==x.c||y.w!==x.w||y.l!==x.l){ const q=m.facts[k]||(m.facts[k]={c:0,w:0,l:0,k:0,ms:0,t:0});
+      q.c+=(y.c||0)-(x.c||0); q.w+=(y.w||0)-(x.w||0); q.l=y.l||0; q.k=y.k||0; q.ms=y.ms||0; q.t=y.t||0; ch=true; } }
+  if(b.daily&&JSON.stringify(b.daily)!==JSON.stringify(a.daily)){ m.daily=clone(b.daily); ch=true; }
+  for(const k of PREFS) if(getPref(b,k)!==getPref(a,k)){ m.prefs[k]={v:getPref(b,k),t:t||Date.now()}; ch=true; }
+  return ch;
 }
-function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({players:S.players,lastId:S.lastId})); }catch(e){} }
-function touch(p){ if(p){ p.updated=Date.now(); S.pending.add(p.id); } saveLocal(); clearTimeout(S.timer); S.timer=setTimeout(flush,1500); }
+// Estado del perfil = base + suma de los aportes de todos los dispositivos
+function combine(base,contribs){
+  const v=normalize(clone(base)), prefT={}; let upd=base.updated||0;
+  for(const x of contribs){
+    if(!x) continue;
+    const c=x.c||{}, m=x.m||{};
+    for(const k of CNT) v[k]+=(c[k]||0);
+    for(const k of SCNT) v.stats[k]+=(c[k]||0);
+    v.stats.maxCombo=Math.max(v.stats.maxCombo,m.maxCombo||0);
+    v.stats.bestStreak=Math.max(v.stats.bestStreak,m.bestStreak||0);
+    v.best.rayo=Math.max(v.best.rayo,m.rayo||0);
+    for(const k in (x.isl||{})) v.isl[k]=Math.max(v.isl[k]||0,x.isl[k]||0);
+    for(const id in (x.medals||{})) if(!v.medals[id]) v.medals[id]=x.medals[id];
+    for(const d of (x.days||[])) if(!v.days.includes(d)) v.days.push(d);
+    for(const id in (x.pets||{})){ const a=x.pets[id]||{}; const q=v.pets[id]||(v.pets[id]={n:0,xp:0}); q.n+=a.n||0; q.xp+=a.xp||0; }
+    for(const k in (x.facts||{})){ const a=x.facts[k]||{}; const f=v.facts[k]||(v.facts[k]={c:0,w:0,k:0,l:0,t:0,ms:0});
+      f.c+=a.c||0; f.w+=a.w||0; if((a.t||0)>(f.t||0)){ f.l=a.l||0; f.k=a.k||0; f.ms=a.ms||0; f.t=a.t; } }
+    const d=x.daily;
+    if(d&&d.date){ if(!v.daily||d.date>v.daily.date) v.daily=clone(d); else if(d.date===v.daily.date){ v.daily.prog=Math.max(v.daily.prog||0,d.prog||0); v.daily.done=!!(v.daily.done||d.done); } }
+    for(const k in (x.prefs||{})){ const pr=x.prefs[k]; if(pr&&(pr.t||0)>(prefT[k]||0)){ prefT[k]=pr.t; setPref(v,k,pr.v); } }
+    upd=Math.max(upd,x.t||0);
+  }
+  for(const id in v.pets) if((v.pets[id].n||0)<=0) delete v.pets[id];
+  v.coins+=10*Math.max(0,Object.keys(v.medals).length-Object.keys(base.medals||{}).length); // 10 monedas por medalla nueva, una sola vez aunque la ganen dos dispositivos
+  v.days.sort(); if(v.days.length>400) v.days=v.days.slice(-400);
+  v.updated=upd;
+  return normalize(v);
+}
+// Progreso que una pestaña con la versión anterior del juego siga guardando en el formato antiguo
+function v1Contrib(pid){
+  const d=S.remoteV1[pid], sy=S.sync[pid];
+  if(!d||!sy||(d.updated||0)<=(sy.base.src||0)) return null;
+  const x=emptyContrib(pid,'v1'); addDiff(x,normalize(clone(sy.base)),normalize(clone(d)),d.updated); x.t=d.updated; return x;
+}
+function others(pid){
+  const r=S.remoteAportes[pid]||{}, out=Object.keys(r).filter(d=>d!==S.dev).map(d=>r[d]);
+  const v1=v1Contrib(pid); if(v1) out.push(v1);
+  return out;
+}
+function recompute(pid){
+  const sy=S.sync[pid]; if(!sy) return null;
+  const v=combine(sy.base,[...others(pid),sy.mine]); v.id=pid;
+  sy.lastView=clone(v); S.players[pid]=v; if(cur&&cur.id===pid) cur=v;
+  return v;
+}
+function fold(pid){
+  const sy=S.sync[pid], p=S.players[pid]; if(!sy||!p||!sy.lastView) return false;
+  const ch=addDiff(sy.mine,sy.lastView,p);
+  if(ch){ sy.mine.seq=(sy.mine.seq||0)+1; sy.mine.t=Date.now(); }
+  return ch;
+}
+function makeBase(pid,src){
+  const base=normalize(clone(src)); base.id=pid; base.v=2; base.bid=rid('b'); base.src=src.updated||Date.now(); base.updated=base.src;
+  S.sync[pid]={base,mine:emptyContrib(pid),lastView:null,onCloud:false};
+  return recompute(pid);
+}
+function loadLocal(){
+  let d=null; try{ const raw=localStorage.getItem(LS_KEY); if(raw) d=JSON.parse(raw); }catch(e){}
+  if(d){ S.players=d.players||{}; S.sync=d.sync||{}; S.remoteAportes=d.aportes||{}; S.remoteV1=d.v1||{}; S.deleted=d.deleted||{}; S.lastId=d.lastId||null; S.dev=d.dev||null; }
+  if(!S.dev) S.dev=rid('d');
+  for(const id in S.players){ const p=S.players[id]; if(!p||!p.id||S.deleted[id]){ delete S.players[id]; delete S.sync[id]; continue; } normalize(p); }
+  for(const id in S.sync){ const sy=S.sync[id];
+    if(!S.players[id]||!sy||!sy.base){ delete S.sync[id]; continue; }
+    normalize(sy.base); sy.mine=fixContrib(sy.mine||{},id);
+    if(sy.lastView) normalize(sy.lastView); else sy.lastView=clone(S.players[id]); }
+  for(const id in S.players) if(!S.sync[id]){ makeBase(id,S.players[id]); S.sync[id].v1local=true; }
+}
+function saveLocal(){ try{ localStorage.setItem(LS_KEY,JSON.stringify({v:2,dev:S.dev,players:S.players,sync:S.sync,aportes:S.remoteAportes,v1:S.remoteV1,deleted:S.deleted,lastId:S.lastId})); }catch(e){} }
+function touch(p){
+  if(p&&S.sync[p.id]){ if(fold(p.id)) S.dirty.add(p.id); recompute(p.id); }
+  saveLocal(); schedule();
+}
+function schedule(){ clearTimeout(S.timer); S.timer=setTimeout(flush,1200); }
 async function flush(){
-  if(!S.db||S.readOnly) return;
-  for(const id of [...S.pending]){
-    if(S.writing.has(id)) continue;
-    S.pending.delete(id); S.writing.add(id);
-    const p=S.players[id];
+  if(!S.db||S.readOnly||!S.synced) return;
+  const jobs=[...[...S.pendingDel].map(k=>['del',k]),...[...S.pendingBase].map(k=>['base',k]),...[...S.dirty].map(k=>['mine',k])];
+  for(const [kind,key] of jobs){
+    const wk=kind+':'+key; if(S.writing.has(wk)) continue;
+    const set=kind==='del'?S.pendingDel:kind==='base'?S.pendingBase:S.dirty;
+    set.delete(key); S.writing.add(wk);
     try{
-      if(p) await S.db.doc('jugadores/'+id).set(clone(p));
-      else await S.db.doc('jugadores/'+id).delete();
+      if(kind==='del') await S.db.doc(key).delete();
+      else { const sy=S.sync[key];
+        if(sy&&kind==='base') await S.db.doc('perfiles/'+key).set(clone(sy.base));
+        else if(sy) await S.db.doc('aportes/'+key+'.'+S.dev).set(clone(sy.mine)); }
       S.retries=0;
     }catch(e){
       const code=e&&e.code;
-      if(code==='unavailable'||code==='resource_exhausted'){ S.pending.add(id); S.retries++; }
-      else if(code==='invalid_argument'||code==='revoked'||code==='not_granted'||code==='capability_disabled'){ S.readOnly=true; }
-    }finally{ S.writing.delete(id); }
+      if(code==='invalid_argument'||code==='revoked'||code==='not_granted'||code==='capability_disabled'||code==='capability_removed') S.readOnly=true;
+      else { set.add(key); S.retries++; }
+    }finally{ S.writing.delete(wk); }
   }
-  if(S.pending.size&&!S.readOnly&&S.retries<6){ clearTimeout(S.timer); S.timer=setTimeout(flush,3000+Math.random()*2000); }
+  saveLocal();
+  if((S.pendingDel.size||S.pendingBase.size||S.dirty.size)&&!S.readOnly&&S.retries<8){ clearTimeout(S.timer); S.timer=setTimeout(flush,2500+Math.random()*2500); }
 }
 async function initDb(){
   try{
     if(!window.claude||typeof window.claude.use!=='function') return;
     const db=await window.claude.use('db'); if(!db) return;
     S.db=db;
-    let synced=false;
-    db.collection('jugadores').onSnapshot(snap=>{
-      const remote=applyRemote(snap.docs);
-      if(!synced&&!snap.metadata.fromCache){
-        synced=true;
-        for(const id in S.players) if(!remote.has(id)) S.pending.add(id);
-        if(S.pending.size) flush();
-      }
+    const got={p:false,a:false,v:false}; let started=false;
+    const ready=()=>{ if(got.p&&got.a&&got.v&&!started){ started=true; migrate(); } };
+    const listen=(col,key,fn)=>db.collection(col).onSnapshot(snap=>{
+      fn(snap.docs); const def=!snap.metadata.fromCache; if(def) got[key]=true;
+      onRemote(def&&key==='p'); ready();
     },()=>{});
+    listen('perfiles','p',docs=>{ const o={}; for(const d of docs){ const r=d.data(); if(r&&r.id&&r.bid) o[d.id]=r; } S.remoteBase=o; });
+    listen('aportes','a',docs=>{ const o={}; for(const d of docs){ const r=d.data(); if(r&&r.pid&&r.dev) (o[r.pid]||(o[r.pid]={}))[r.dev]=r; } S.remoteAportes=o; });
+    listen('jugadores','v',docs=>{ const o={}; for(const d of docs){ const r=d.data(); if(r&&r.id) o[d.id]=r; } S.remoteV1=o; });
   }catch(e){}
 }
-function applyRemote(docs){
-  let changed=false; const remote=new Set();
-  for(const d of docs){
-    const r=d.data(); if(!r||!r.id) continue; remote.add(d.id);
-    const l=S.players[d.id];
-    const busy=cur&&cur.id===d.id&&(screen==='play'||!$('#modal').hidden);
-    if(!l||((r.updated||0)>(l.updated||0)&&!busy)){
-      S.players[d.id]=normalize(clone(r)); changed=true;
-      if(cur&&cur.id===d.id) cur=S.players[d.id];
-    } else if((l.updated||0)>(r.updated||0)&&!S.writing.has(d.id)) S.pending.add(d.id);
+function onRemote(checkDeleted){
+  let changed=false;
+  for(const pid in S.remoteBase){
+    if(S.deleted[pid]) continue;
+    const rb=S.remoteBase[pid], sy=S.sync[pid];
+    if(!sy){
+      S.sync[pid]={base:clone(rb),mine:emptyContrib(pid),lastView:null,onCloud:true};
+      recompute(pid); changed=true; continue;
+    }
+    sy.onCloud=true;
+    if(sy.base.bid!==rb.bid){ if(fold(pid)) S.dirty.add(pid); sy.base=clone(rb); S.pendingBase.delete(pid); }
   }
-  saveLocal();
-  if(S.pending.size) flush();
+  for(const pid in S.sync){
+    const sy=S.sync[pid];
+    if(checkDeleted&&S.synced&&sy.onCloud&&!S.remoteBase[pid]&&!S.pendingBase.has(pid)&&!(cur&&cur.id===pid&&screen==='play')){
+      delete S.sync[pid]; delete S.players[pid]; changed=true; continue;
+    }
+    if(fold(pid)) S.dirty.add(pid);
+    const before=JSON.stringify(sy.lastView);
+    recompute(pid);
+    if(JSON.stringify(sy.lastView)!==before) changed=true;
+  }
+  saveLocal(); if(S.dirty.size) schedule();
   if(changed) refresh();
-  return remote;
+}
+// Primera conexión: sube a la nube los perfiles que solo estaban en este dispositivo o en el formato antiguo
+function migrate(){
+  const ids=new Set([...Object.keys(S.players),...Object.keys(S.remoteV1)]);
+  for(const pid of ids){
+    if(S.deleted[pid]) continue;
+    const rb=S.remoteBase[pid], sy=S.sync[pid];
+    if(rb){ if(!sy){ S.sync[pid]={base:clone(rb),mine:emptyContrib(pid),lastView:null,onCloud:true}; recompute(pid); } continue; }
+    if(sy){
+      if(sy.onCloud){ if(!(cur&&cur.id===pid&&screen==='play')){ delete S.sync[pid]; delete S.players[pid]; } continue; }
+      const v=S.remoteV1[pid];
+      if(sy.v1local&&v&&(v.updated||0)>(sy.base.src||0)&&!(sy.mine.seq>0)) makeBase(pid,v); // la copia de la nube es más nueva que la del dispositivo
+      S.pendingBase.add(pid); if(S.sync[pid].mine.seq) S.dirty.add(pid);
+      continue;
+    }
+    const v=S.remoteV1[pid];
+    if(v&&v.id){ makeBase(pid,v); S.pendingBase.add(pid); }
+  }
+  S.synced=true;
+  saveLocal(); schedule(); refresh();
 }
 function refresh(){
-  if(screen==='players') renderPlayers();
-  else if(cur&&screen==='home') renderHome();
-  else if(cur&&screen==='map') renderMap();
+  if(cur&&!S.players[cur.id]){ cur=null; if(screen!=='play') return renderPlayers(); }
+  const keep=(id,fn)=>{ const el=$('#s-'+id), y=el?el.scrollTop:0; fn(); if(el) el.scrollTop=y; };
+  if(screen==='players') keep('players',renderPlayers);
+  else if(cur&&screen==='home') keep('home',renderHome);
+  else if(cur&&screen==='map') keep('map',renderMap);
 }
 
 /* ================= sonido y voz ================= */
@@ -726,7 +859,7 @@ function streak(p){
   let n=0; while(set.has(fmtDay(d))){ n++; d.setDate(d.getDate()-1); } return n;
 }
 function checkMedals(p){
-  const out=[]; for(const m of MEDALS){ if(!p.medals[m.id]&&m.test(p)){ p.medals[m.id]=Date.now(); p.coins+=10; out.push(m); } } return out;
+  const out=[]; for(const m of MEDALS){ if(!p.medals[m.id]&&m.test(p)){ p.medals[m.id]=Date.now(); out.push(m); } } return out;
 }
 function recordFact(p,a,b,ok,ms){
   const k=fk(a,b); const f=p.facts[k]||(p.facts[k]={c:0,w:0,k:0,l:0,t:0,ms:0}); f.t=Date.now();
@@ -769,12 +902,13 @@ function renderNew(){
 }
 function createPlayer(){
   if(!NEW||!NEW.name||!NEW.starter) return;
-  const p=newProfile(NEW.name,NEW.avatar,NEW.starter);
-  S.players[p.id]=p; cur=p; S.lastId=p.id; ensureDaily(p); touch(p);
+  const p0=newProfile(NEW.name,NEW.avatar,NEW.starter);
+  makeBase(p0.id,p0); S.pendingBase.add(p0.id);
+  cur=S.players[p0.id]; S.lastId=p0.id; ensureDaily(cur); touch(cur);
   renderHome();
-  const pet=PET[p.comp];
+  const pet=PET[cur.comp];
   modal(`<div class="mstack" style="text-align:center"><div style="font-size:5rem;line-height:1">${pet.e}</div>
-    <h2>¡Hola, ${esc(p.name)}! Ya estás en las islas</h2>
+    <h2>¡Hola, ${esc(cur.name)}! Ya estás en las islas</h2>
     <p>${pet.n} te va a acompañar. En cada isla vive un guardián que solo se hace amigo de quien domina su tabla. Consigue sus 3 estrellas y se unirá a tu equipo.</p>
     <p><b>¡Te regalamos un huevo sorpresa!</b> Ábrelo en Mascotas.</p>
     <div class="row"><button class="btn sun big" data-act="goHatch">Abrir el huevo 🥚</button><button class="btn ghost" data-act="close">Luego</button></div></div>`);
@@ -1320,12 +1454,19 @@ function renderParents(){
     <div class="panel" style="display:grid;gap:10px"><h2>Ajustes</h2>
       <button class="toggle" data-act="sound"><span>Sonidos</span><span class="sw ${p.set.sound?'on':''}"></span></button>
       <button class="toggle" data-act="voice"><span>Leer cada pregunta en voz alta</span><span class="sw ${p.set.voice?'on':''}"></span></button>
-      <p class="muted" style="margin:4px 0 0">${S.db&&!S.readOnly?'El progreso se guarda en tu cuenta de Claude y también en este dispositivo.':'El progreso se guarda en este dispositivo.'}</p>
+      <p class="muted" style="margin:4px 0 0">${S.synced&&!S.readOnly?`El progreso se guarda en la nube del juego y lo comparten todos los dispositivos con permiso de edición, aunque se juegue en dos a la vez. Dispositivos que han jugado con este perfil: ${Math.max(1,Object.keys(S.remoteAportes[p.id]||{}).length)}.`:'El progreso se guarda solo en este dispositivo.'}</p>
       <div id="delZone"><button class="btn ghost" data-act="delAsk">Borrar el perfil de ${esc(p.name)}</button></div></div></div>`;
   $('#s-parents').innerHTML=h; show('parents');
 }
 function deletePlayer(){
-  const id=cur.id; delete S.players[id]; S.pending.add(id); if(S.lastId===id) S.lastId=null; cur=null; touch(null); renderPlayers(); toast('Perfil borrado');
+  const id=cur.id;
+  S.deleted[id]=Date.now();
+  S.pendingDel.add('perfiles/'+id); S.pendingDel.add('jugadores/'+id); S.pendingDel.add('aportes/'+id+'.'+S.dev);
+  for(const dev in (S.remoteAportes[id]||{})) S.pendingDel.add('aportes/'+id+'.'+dev);
+  S.pendingBase.delete(id); S.dirty.delete(id);
+  delete S.players[id]; delete S.sync[id]; delete S.remoteAportes[id]; delete S.remoteV1[id];
+  if(S.lastId===id) S.lastId=null; cur=null;
+  saveLocal(); schedule(); renderPlayers(); toast('Perfil borrado');
 }
 
 /* ================= acciones ================= */
