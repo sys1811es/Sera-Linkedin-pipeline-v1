@@ -481,6 +481,49 @@ details.tabla summary::-webkit-details-marker{display:none}
 .watch{display:grid;gap:8px}
 .watch div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#fff;border-radius:16px;padding:8px 14px}
 .watch b{font-family:var(--font-display);font-size:1.2rem}
+/* ---------- examen ---------- */
+:root[data-skin="oro"]{--sea:#dca22a;--sea-hi:#ffe27a;--sea-2:#a8740a;--sea-deep:#8a5c06;--sea-ink:#5a3c04}
+.home-right{display:grid;gap:18px;min-width:0;align-content:start}
+.exam-cta{display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;border-radius:var(--r-lg);background:linear-gradient(135deg,#ffe07a,#ffb52e);color:var(--ink);box-shadow:0 8px 0 var(--sun-deep);text-align:left}
+.exam-cta:active{transform:translateY(6px);box-shadow:0 2px 0 var(--sun-deep)}
+.exam-cta .ei{font-size:clamp(2.6rem,6vw,3.4rem);line-height:1;flex:none}
+.exam-cta .et{min-width:0;flex:1;display:grid;gap:2px}
+.exam-cta b{font-family:var(--font-display);font-size:clamp(1.5rem,3.4vw,1.9rem);line-height:1.05}
+.exam-cta small{font-size:1rem;line-height:1.3}
+.exam-cta .best{flex:none;background:rgba(255,255,255,.7);border-radius:16px;padding:6px 12px;text-align:center;font-family:var(--font-display);font-weight:800;font-size:.95rem;line-height:1.1}
+.exam-cta .best big{display:block;font-size:1.9rem}
+.ex-types{display:grid;gap:10px}
+.ex-type{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border-radius:20px;padding:12px 16px;box-shadow:0 5px 0 var(--sand-deep);border:3px solid transparent;min-height:68px}
+.ex-type.sel{border-color:var(--sun-deep);background:#fff6d6}
+.et-i{font-size:2rem;flex:none}
+.et-t{display:grid;gap:2px;min-width:0}
+.et-t b{font-family:var(--font-display);font-size:1.25rem}
+.et-t small{color:var(--ink-soft);font-size:.95rem}
+.prizes{background:var(--sand);border-radius:20px;padding:12px 16px;display:grid;gap:6px}
+.prizes>div:not(.eyebrow){display:grid;grid-template-columns:4.4em 9.6em minmax(0,1fr);gap:8px;align-items:baseline;font-size:1rem}
+.prizes>div b{font-family:var(--font-display);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.prizes em{font-style:normal;color:var(--ink-soft)}
+@media (max-width:560px){.prizes>div:not(.eyebrow){grid-template-columns:4.4em minmax(0,1fr)}.prizes em{grid-column:2}}
+.ans.done{background:var(--sea-deep);color:#fff}
+.ex-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:540px;width:100%;margin:0 auto}
+.ex-grid span{aspect-ratio:1;border-radius:10px;background:rgba(255,255,255,.3);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:clamp(.8rem,2.2vw,1.15rem)}
+.ex-grid span.ok{background:#fff;font-size:clamp(1rem,2.8vw,1.5rem)}
+.ex-grid span.bad{background:#ffe1dc;font-size:clamp(1rem,2.8vw,1.5rem)}
+.exam-reveal{display:grid;gap:20px}
+.stamp{display:inline-grid;place-items:center;gap:4px;padding:12px 30px 14px;border:6px solid var(--coral-deep);border-radius:22px;color:var(--coral-deep);background:rgba(255,255,255,.92);font-family:var(--font-display);transform:rotate(-8deg);animation:stampin .6s cubic-bezier(.2,1.4,.4,1) both}
+.stamp b{font-size:clamp(4rem,14vw,6.5rem);line-height:.9}
+.stamp span{font-size:1.35rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.stamp.good{border-color:var(--leaf-deep);color:var(--leaf-deep)}
+@keyframes stampin{0%{transform:scale(2.4) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.fallos{background:var(--paper);border-radius:22px;padding:14px 18px;box-shadow:0 5px 0 var(--sand-deep);display:grid;gap:8px;text-align:left}
+.fallos h3{font-size:1.3rem}
+.fallos div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-bottom:2px dotted var(--sand-deep);padding-bottom:6px}
+.fallos b{font-family:var(--font-display);font-size:1.35rem}
+.fallos span{color:var(--coral-deep);font-weight:800}
+.item .tag.lock{color:var(--ink-soft);font-size:.9rem;line-height:1.25}
+.exam-list{display:grid;gap:6px}
+.exam-list div{display:flex;flex-wrap:wrap;gap:4px 14px;background:#fff;border-radius:14px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.exam-list b{font-family:var(--font-display);font-size:1.15rem}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 @keyframes jump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-28px) scale(1.08,.95)}60%{transform:translateY(0) scale(1.05,.92)}100%{transform:translateY(0) scale(1)}}
@@ -626,8 +669,25 @@ function bossFor(level){
   return{e:b.e,n:b.n+(lap?' '+['','II','III','IV','V'][Math.min(lap,4)]:''),level,hp:Math.min(24,10+2*(level-1)),qtime:Math.max(7000,12000-(level-1)*500)};
 }
 
+const EXAM_N=20;
+const GRADES=[
+  {min:10,l:'Matrícula de honor',coins:100,egg:'oro',dip:true},
+  {min:9,l:'Sobresaliente',coins:60,egg:'oro',dip:true},
+  {min:7,l:'Notable',coins:40,egg:'normal'},
+  {min:6,l:'Bien',coins:25},
+  {min:5,l:'Suficiente',coins:15},
+  {min:0,l:'Insuficiente',coins:5}
+];
+const gradeInfo=n=>GRADES.find(g=>n>=g.min);
+const fmtNota=n=>String(n).replace('.',',');
+const examName=t=>t==='all'?'Todas las tablas':t==='zero'?'Tablas con ceros':`Tabla del ${t.slice(1)}`;
+const dipName=t=>t==='all'?'todas las tablas':t==='zero'?'las tablas con ceros':`la tabla del ${t.slice(1)}`;
+const bestNota=(p,t)=>p.isl['ex_'+t]!=null?p.isl['ex_'+t]/10:null;
+const maxNota=p=>{ const ks=Object.keys(p.isl).filter(k=>k.startsWith('ex_')); return ks.length?Math.max(...ks.map(k=>p.isl[k]))/10:null; };
+
 const SKINS={
   mar:{n:'Mar turquesa',price:0,sw:['#1ba6b8','#0c5b70']},
+  oro:{n:'Oro de matrícula',price:0,sw:['#ffe27a','#a8740a'],exam:true},
   nieve:{n:'Nieve de Navidad',price:100,sw:['#bfe3f5','#2c5d8a']},
   galaxia:{n:'Galaxia',price:150,sw:['#6c4fd0','#140d33']},
   caramelo:{n:'Caramelo',price:150,sw:['#ffc6e0','#a8437a']},
@@ -653,9 +713,10 @@ const MISSIONS={
   rayo:{txt:'Juega una Carrera del rayo',goal:1},
   tabla:{txt:'Consigue 12 aciertos de tu tabla a reforzar',goal:12},
   jefe:{txt:'Gana una batalla contra un jefe',goal:1},
-  planeta:{txt:'Juega 2 rondas en la Galaxia',goal:2}
+  planeta:{txt:'Juega 2 rondas en la Galaxia',goal:2},
+  examen:{txt:'Haz un examen',goal:1}
 };
-const MISSION_PICK=['aciertos','combo','repaso','isla','rayo','tabla','tabla','jefe','planeta','planeta'];
+const MISSION_PICK=['aciertos','combo','repaso','isla','rayo','tabla','tabla','jefe','planeta','planeta','examen'];
 const missionText=d=>d.type==='tabla'?`Consigue 12 aciertos de la tabla del ${d.t||8}`:MISSIONS[d.type].txt;
 
 const TITLES=['🌱 Semilla','🌿 Brote','🍀 Trébol','🌷 Flor','🌻 Girasol','🌳 Árbol','🍎 Árbol frutal','🌈 Arcoíris','⭐ Estrella','🌙 Luna','☀️ Sol','👑 Leyenda'];
@@ -725,7 +786,12 @@ const MEDALS=[
   {id:'boss5',ic:'🛡️',name:'Leyenda de las batallas',desc:'Derrota a 5 jefes',test:p=>(p.isl.jefe||0)>=5},
   {id:'z20',ic:'0️⃣',name:'Maestría de los ceros',desc:'20 casillas con ceros en oro',test:p=>zeroCount(p,3)>=20},
   {id:'shiny10',ic:'💫',name:'Colección brillante',desc:'Reúne 10 mascotas brillantes',test:p=>shinyCount(p)>=10},
-  {id:'cg8',ic:'🌌',name:'Galaxia completa',desc:'Los 8 guardianes cósmicos son tus amigos',test:p=>cosmicOwned(p)>=8}
+  {id:'cg8',ic:'🌌',name:'Galaxia completa',desc:'Los 8 guardianes cósmicos son tus amigos',test:p=>cosmicOwned(p)>=8},
+  {id:'ex1',ic:'📝',name:'Primer examen',desc:'Haz tu primer examen',test:p=>maxNota(p)!=null||Object.keys(p.items).some(k=>k.startsWith('ex_'))},
+  {id:'ex7',ic:'📘',name:'Notable',desc:'Saca un 7 o más en un examen',test:p=>(maxNota(p)||0)>=7},
+  {id:'ex9',ic:'🎓',name:'Sobresaliente',desc:'Saca un 9 o más en un examen',test:p=>(maxNota(p)||0)>=9},
+  {id:'ex10',ic:'🔟',name:'Matrícula de honor',desc:'Saca un 10 en un examen',test:p=>(maxNota(p)||0)>=10},
+  {id:'dipall',ic:'🎖️',name:'Diploma de todas las tablas',desc:'Un 9 o más en el examen de todas las tablas',test:p=>!!p.items.dip_all}
 ];
 
 const GOOD=['¡Bien!','¡Genial!','¡Eso es!','¡Toma ya!','¡Perfecto!','¡Muy bien!','¡Qué crack!','¡Bravo!','¡Lo sabías!','¡Correcto!'];
@@ -1076,7 +1142,7 @@ function missionEvent(p,ev,val){
   if(t==='aciertos'&&ev==='correct') d.prog++;
   else if(t==='tabla'&&ev==='correct'&&val&&val.a===d.t) d.prog++;
   else if(t==='combo'&&ev==='combo') d.prog=Math.max(d.prog,val);
-  else if((t==='repaso'||t==='isla'||t==='rayo'||t==='planeta')&&ev==='round'&&val===t) d.prog++;
+  else if((t==='repaso'||t==='isla'||t==='rayo'||t==='planeta'||t==='examen')&&ev==='round'&&val===t) d.prog++;
   else if(t==='jefe'&&ev==='jefewin') d.prog++;
   else return;
   if(d.prog>=MISSIONS[t].goal){ d.done=true; p.eggs++; p.stats.missions++; if(R) R.missionDone=true; toast('📜 ¡Misión del día cumplida! Ganas un huevo 🥚'); }
@@ -1167,6 +1233,7 @@ function homeLine(p){
   if(p.eggs>0||p.geggs>0) return `¡${esc(p.name)}, tienes huevos sin abrir! Ve a Mascotas.`;
   if(!d.done) return `¡Hola, ${esc(p.name)}! Misión de hoy: ${esc(missionText(d)).toLowerCase()}. ¡Hay un huevo de premio!`;
   const wc=watchList(p).length;
+  if(Math.random()<0.2) return '¿Lo tienes dominado? Pide un examen y a ver qué nota sacas. 📝';
   if(wc&&Math.random()<0.6) return `Tienes ${wc===1?'una multiplicación vigilada':wc+' multiplicaciones vigiladas'} 👀. ¿Las cazamos en el Repaso mágico?`;
   if(Math.random()<0.5) return `${B.e} ${esc(B.n)} te reta con ${focusText(f)}. ¿Te atreves?`;
   const pt=TABLES.find(t=>(p.isl[t]||0)>=1&&(p.isl['e'+t]||0)<3);
@@ -1202,7 +1269,7 @@ function renderHome(){
           ${d.done?'':`<div class="bar"><i style="width:${Math.min(100,Math.round(d.prog/m.goal*100))}%"></i></div><small class="muted">${Math.min(d.prog,m.goal)} de ${m.goal}</small>`}
         </div>
       </div>
-      <div class="modes">
+      <div class="home-right">${examCTA(p)}<div class="modes">
         <button class="mode m-isl" data-act="map"><span class="mi">🏝️</span><span class="mt">Las Islas</span><span class="ms">⭐ ${starsTotal(p)} de 24</span></button>
         <button class="mode m-gal" data-act="galaxy">${nb('galaxia')}<span class="mi">🪐</span><span class="mt">Galaxia de los Ceros</span><span class="ms">⭐ ${planetStars(p)} de 24 · como 40 × 7</span></button>
         <button class="mode m-jefe" data-act="jefe">${nb('jefe')}<span class="mi">${B.e}</span><span class="mt">Batalla</span><span class="ms">${esc(B.n)} · nivel ${B.level}</span></button>
@@ -1212,7 +1279,7 @@ function renderHome(){
         <button class="mode m-pet" data-act="pets">${p.eggs||p.geggs?`<span class="badge">🥚 ${p.eggs+p.geggs}</span>`:''}<span class="mi">🐾</span><span class="mt">Mascotas</span><span class="ms">${petCount(p)} de ${PETS.length}</span></button>
         <button class="mode m-shop" data-act="shop">${nb('tienda')}<span class="mi">🛍️</span><span class="mt">Tienda</span><span class="ms">Colores y gorros</span></button>
         <button class="mode m-med" data-act="medals"><span class="mi">🏅</span><span class="mt">Medallas</span><span class="ms">${Object.keys(p.medals).length} de ${MEDALS.length}</span></button>
-      </div>
+      </div></div>
     </div>
     <div class="row" style="margin-top:28px"><button class="btn ghost" data-act="parents">👪 Para mayores</button></div>
   </div>`;
@@ -1368,7 +1435,7 @@ function beginRound(cfg){
   if(R.mode==='jefe'){ R.queue=[nextBossQ()]; R.base=0; }
   $('#pProg').innerHTML='';
   $('#pPet').innerHTML=petFig(p.comp,p.acc);
-  $('#pBubble').textContent=R.mode==='jefe'?'¡Vamos a por él!':pick(START);
+  $('#pBubble').textContent=R.mode==='jefe'?'¡Vamos a por él!':R.mode==='examen'?'¡Concentración! 🤫':pick(START);
   $('#pCoins').textContent=p.coins;
   $('#pCombo').hidden=true;
   $('#pExplain').hidden=true;
@@ -1392,6 +1459,7 @@ function renderProg(){
     if(!$('#rTime')){ const sec=Math.max(0,Math.ceil((R.end-Date.now())/1000)); el.innerHTML=`<span class="rt" id="rTime">⏱ ${sec}</span><span class="rs" id="rScore">✔ 0</span>`; }
     $('#rScore').textContent='✔ '+R.okFirst; return;
   }
+  if(R.mode==='examen'){ el.innerHTML=`<span class="rs">📝 ${R.idx+1}/${R.queue.length}</span><span class="rt" id="exT">⏱ ${mmss(Math.floor((Date.now()-R.t0)/1000))}</span>`; return; }
   if(R.mode==='jefe'){ el.innerHTML=`<span class="hearts-row" aria-label="${R.hearts} corazones">${'❤️'.repeat(R.hearts)}${'🤍'.repeat(3-R.hearts)}</span>`; return; }
   el.innerHTML=R.queue.map((q,i)=>`<i class="${R.marks[i]||''}${i===R.idx?' now':''}"></i>`).join('');
 }
@@ -1418,6 +1486,7 @@ function startLoop(){
       $('#pTbarFill').style.width=(left/R.qtime*100)+'%';
       if(left<=0){ submit(null); }
     }
+    if(R.mode==='examen'){ const s=Math.floor((Date.now()-R.t0)/1000); if(s!==lastSec){ lastSec=s; const t=$('#exT'); if(t) t.textContent='⏱ '+mmss(s); } }
     if(R.mode==='rayo'){
       const left=Math.max(0,R.end-Date.now()), sec=Math.ceil(left/1000);
       if(sec!==lastSec){ lastSec=sec; const t=$('#rTime'); if(t){ t.textContent='⏱ '+sec; t.classList.toggle('hurry',sec<=10); } if(sec<=5&&sec>0) Sfx.tick(); }
@@ -1450,6 +1519,14 @@ function submit(v){
   const first=!R.seen.has(key); R.seen.add(key);
   p.stats.ans++;
   const up=recordFact(p,q.a,q.b,ok,ms); if(up) R.albumUps[up]++;
+  if(R.mode==='examen'){
+    // en el examen no se dice si está bien hasta el final
+    if(ok){ p.stats.ok++; p.stats.ms+=ms; R.okFirst++; p.xp+=10; R.xp+=10; const pp=p.pets[p.comp]; if(pp) pp.xp++; missionEvent(p,'correct',q); }
+    R.answers.push({a:q.a,b:q.b,flip:q.flip,v,ok});
+    setAns(v,'done'); Sfx.key();
+    $('#pBubble').textContent=pick(['Anotado ✍️','¡Siguiente!','Concentración…','¡Vamos!','Sigue así']);
+    R.nextT=setTimeout(nextQ,420); saveLocal(); return;
+  }
   if(ok){
     p.stats.ok++; p.stats.ms+=ms;
     if(first||R.mode==='rayo'||R.mode==='jefe') R.okFirst++;
@@ -1646,7 +1723,7 @@ function nextQ(){
   showQ();
 }
 function confirmQuit(){
-  modal(`<div class="mstack" style="text-align:center"><div style="font-size:4rem">🏝️</div><h2>¿Salir de la ronda?</h2><p>Lo que has acertado cuenta para el álbum, pero la ronda no se termina.</p>
+  modal(`<div class="mstack" style="text-align:center"><div style="font-size:4rem">🏝️</div><h2>${R&&R.mode==='examen'?'¿Salir del examen?':'¿Salir de la ronda?'}</h2><p>${R&&R.mode==='examen'?'Si sales ahora, el examen no tendrá nota ni premio.':'Lo que has acertado cuenta para el álbum, pero la ronda no se termina.'}</p>
     <div class="row"><button class="btn leaf big" data-act="close">Seguir jugando</button><button class="btn ghost" data-act="quitYes">Salir</button></div></div>`);
 }
 function doQuit(){
@@ -1659,7 +1736,7 @@ function finishRound(){
   clearRound();
   $('#pExplain').hidden=true;
   const p=cur, res={newStar:0,guardian:null,record:false,pass:false,perfect:false};
-  if(R.mode!=='rayo'&&R.mode!=='jefe'){
+  if(R.mode!=='rayo'&&R.mode!=='jefe'&&R.mode!=='examen'){
     addCoins(5);
     if(R.okFirst===R.base&&R.base>0){ addCoins(10); p.stats.perfect++; res.perfect=true; }
   }
@@ -1683,6 +1760,7 @@ function finishRound(){
     if(R.level%3===0){ p.geggs++; res.gold=true; }
     missionEvent(p,'jefewin');
   }
+  if(R.mode==='examen') finishExam(res);
   p.stats.rounds++; p.stats.play+=Date.now()-R.t0;
   markDay(p);
   missionEvent(p,'round',R.mode);
@@ -1694,6 +1772,7 @@ function finishRound(){
   else if(res.newStar||res.record||res.perfect||R.win){ Sfx.star(); FX.rain(res.newStar===3||R.win?200:120); }
 }
 function renderResult(res){
+  if(R.mode==='examen') return renderExamResult(res);
   const p=cur; let title, sub, top='';
   if(R.mode==='isla'||R.mode==='planeta'){
     const pl=R.mode==='planeta', name=pl?PLANETS[R.table].name:ISLANDS[R.table].name, st=p.isl[pl?'e'+R.table:R.table]||0;
@@ -1757,7 +1836,109 @@ function again(){
   else if(R.mode==='planeta') startPlanet(R.table,R.star);
   else if(R.mode==='repaso') startRepaso();
   else if(R.mode==='jefe') openJefe();
+  else if(R.mode==='examen') openExam();
   else countdown(R.tables,R.zeros);
+}
+
+/* ================= examen ================= */
+let EXSEL={type:'all',t:0}, EXFAIL=[];
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const EXAM_MSG={
+  'Matrícula de honor':'¡Un 10 perfecto! No has fallado ninguna.',
+  'Sobresaliente':'¡Increíble! Casi perfecto.',
+  'Notable':'¡Muy bien! Te falta muy poquito para el sobresaliente.',
+  'Bien':'¡Bien! Vas por buen camino.',
+  'Suficiente':'¡Aprobado! Con un poco más de práctica subes la nota.',
+  'Insuficiente':'Esta vez no ha salido, pero así se aprende. Vamos a repasar los fallos juntos.'
+};
+// 20 preguntas repartidas por igual entre las tablas del examen, sin repetir seguidas
+function examQuestions(type){
+  const qs=[];
+  if(type==='all'||type==='zero'){
+    const tabs=shuffle([...TABLES,...TABLES,...shuffle(TABLES.slice()).slice(0,EXAM_N-16)]), used=new Set();
+    for(const a of tabs){ let b,g=0; do{ b=type==='zero'?pick(ZALB):rnd(2,9); g++; }while(used.has(fk(a,b))&&g<30); used.add(fk(a,b)); qs.push(mkQ(a,b,Math.random()<0.3)); }
+  } else {
+    const t=+type.slice(1); for(const b of MULTS){ qs.push(mkQ(t,b,false)); qs.push(mkQ(t,b,true)); }
+  }
+  shuffle(qs);
+  for(let i=1;i<qs.length;i++) if(qs[i].a===qs[i-1].a&&qs[i].b===qs[i-1].b){ const j=(i+3)%qs.length; [qs[i],qs[j]]=[qs[j],qs[i]]; }
+  return qs;
+}
+function examCTA(p){
+  const m=maxNota(p);
+  return `<button class="exam-cta" data-act="examen"><span class="ei">📝</span><span class="et"><b>Examen</b><small>20 preguntas, una nota y un premio según la nota. ¿Lo tienes dominado? ¡Demuéstralo!</small></span>${m!=null?`<span class="best">Mejor nota<big>${fmtNota(m)}</big></span>`:''}</button>`;
+}
+function openExam(){
+  const p=cur, best=t=>{ const b=bestNota(p,t); return b==null?'sin hacer':`mejor nota ${fmtNota(b)}`; }, dip=t=>p.items['dip_'+t]?' · 🎓 diploma':'';
+  if(!EXSEL.t) EXSEL.t=focusTables(p)[0];
+  const opt=(v,ic,title,sub)=>`<button class="ex-type ${EXSEL.type===v?'sel':''}" data-act="exType" data-v="${v}"><span class="et-i">${ic}</span><span class="et-t"><b>${title}</b><small>${sub}</small></span></button>`;
+  modal(`<div class="mstack"><div style="text-align:center"><div style="font-size:3.4rem;line-height:1">📝</div><h2>Examen</h2></div>
+    <p style="margin:0">${EXAM_N} preguntas sin pistas. Al terminar, ${esc(PET[p.comp].n)} lo corrige y te pone nota. Cuanto mejor sea la nota, mejor es el premio.</p>
+    <div class="ex-types">
+      ${opt('all','🏆','Todas las tablas',`Del 2 al 9 · ${best('all')}${dip('all')}`)}
+      ${opt('tabla','🔢','Una tabla',EXSEL.type==='tabla'?`Tabla del ${EXSEL.t} · ${best('t'+EXSEL.t)}${dip('t'+EXSEL.t)}`:'Elige cuál')}
+      ${opt('zero','🪐','Con ceros',`Como 40 × 7 · ${best('zero')}${dip('zero')}`)}
+    </div>
+    ${EXSEL.type==='tabla'?`<div class="tchips">${TABLES.map(t=>`<button class="tchip ${EXSEL.t===t?'sel':''}" data-act="exT" data-t="${t}">×${t}${p.items['dip_t'+t]?' 🎓':''}</button>`).join('')}</div>`:''}
+    <div class="prizes"><div class="eyebrow">Premios según la nota</div>
+      <div><b>10</b><span>Matrícula de honor</span><em>100 🪙 + huevo dorado ✨ + diploma 🎓</em></div>
+      <div><b>9–9,5</b><span>Sobresaliente</span><em>60 🪙 + huevo dorado ✨ + diploma 🎓</em></div>
+      <div><b>7–8,5</b><span>Notable</span><em>40 🪙 + huevo 🥚</em></div>
+      <div><b>6–6,5</b><span>Bien</span><em>25 🪙</em></div>
+      <div><b>5–5,5</b><span>Suficiente</span><em>15 🪙</em></div>
+      <div><b>0–4,5</b><span>Insuficiente</span><em>5 🪙 y repasamos los fallos</em></div>
+      <p class="muted" style="margin:4px 0 0">El huevo de cada examen se gana una vez al día. Un 10 en el de todas las tablas desbloquea el tema Oro de matrícula.</p></div>
+    <button class="btn big sun wide" data-act="exGo">¡Empezar el examen!</button>
+    <button class="btn ghost wide" data-act="close">Ahora no</button></div>`);
+}
+function startExam(type){ EXFAIL=[]; beginRound({mode:'examen',exType:type,input:'pad',qtime:0,queue:examQuestions(type),answers:[]}); }
+function finishExam(res){
+  const p=cur, n=R.queue.length, ok=R.okFirst, nota=Math.round(ok/n*20)/2, g=gradeInfo(nota);
+  const e=res.exam={ok,n,nota,g,secs:Math.round((Date.now()-R.t0)/1000)};
+  addCoins(g.coins);
+  const dayKey='exday_'+R.exType+'_'+today();
+  if(g.egg&&!p.items[dayKey]){ p.items[dayKey]=1; if(g.egg==='oro') p.geggs++; else p.eggs++; e.egg=g.egg; }
+  else if(g.egg) e.eggCapped=true;
+  if(g.dip&&!p.items['dip_'+R.exType]){ p.items['dip_'+R.exType]=Date.now(); e.newDip=true; }
+  if(nota>=10&&R.exType==='all'&&!p.items.skin_oro){ p.items.skin_oro=1; e.oro=true; }
+  const prev=p.isl['ex_'+R.exType]; e.prev=prev!=null?prev/10:null;
+  if(prev==null||nota*10>prev){ p.isl['ex_'+R.exType]=nota*10; e.record=prev!=null; }
+  p.items['ex_'+Date.now().toString(36)]=`${today()}|${R.exType}|${ok}|${n}|${e.secs}`;
+}
+function renderExamResult(res){
+  const p=cur, e=res.exam, g=e.g, pet=PET[p.comp], wrong=R.answers.filter(x=>!x.ok);
+  EXFAIL=wrong.map(x=>mkQ(x.a,x.b,x.flip));
+  const rw=[['🪙',`+${g.coins} monedas por la nota`]];
+  if(e.egg==='oro') rw.push(['✨','¡Un huevo dorado! Siempre trae una mascota brillante.']);
+  else if(e.egg) rw.push(['🥚','¡Un huevo sorpresa!']);
+  else if(e.eggCapped) rw.push(['🥚','El huevo de este examen ya lo ganaste hoy. ¡Mañana puedes ganar otro!']);
+  if(e.newDip) rw.push(['🎓',`¡Diploma de ${dipName(R.exType)}!`]);
+  if(e.oro) rw.push(['🎨','¡Tema Oro de matrícula desbloqueado! Póntelo en la Tienda.']);
+  if(e.record) rw.push(['📈',`¡Tu mejor nota en este examen! Antes tenías un ${fmtNota(e.prev)}.`]);
+  if(res.lvl>R.lvl0){ const L=levelInfo(p.xp); rw.push(['🎉',`¡Subes a nivel ${L.n}: ${L.title}!`]); }
+  if(R.missionDone) rw.push(['📜','¡Misión del día cumplida! +1 🥚']);
+  for(const m of res.medals) rw.push([m.ic,`Medalla nueva: ${m.name} (+10 🪙)`]);
+  const eggs=p.eggs+p.geggs;
+  $('#s-result').innerHTML=`<div class="result exam-res">
+    <div style="font-size:4.5rem;line-height:1;padding-top:16px">${petFig(p.comp,'birrete')}</div>
+    <h1 id="exTitle">${esc(pet.n)} está corrigiendo…</h1>
+    <div class="ex-grid" id="exGrid">${R.answers.map((x,i)=>`<span>${i+1}</span>`).join('')}</div>
+    <div class="exam-reveal" id="exReveal" hidden>
+      <div><span class="stamp ${e.nota>=5?'good':''}"><b>${fmtNota(e.nota)}</b><span>${g.l}</span></span></div>
+      <p class="sub">${esc(EXAM_MSG[g.l])}<br>${e.ok} de ${e.n} bien · ${esc(examName(R.exType))} · ⏱ ${mmss(e.secs)}</p>
+      <div class="rewards">${rw.map((r,i)=>`<div class="rw" style="animation-delay:${0.15+i*0.08}s"><span class="ri">${r[0]}</span><span>${esc(r[1])}</span></div>`).join('')}</div>
+      ${wrong.length?`<div class="fallos"><h3>Tus fallos (${wrong.length})</h3>${wrong.map(x=>`<div><b>${x.flip?x.b:x.a} × ${x.flip?x.a:x.b} = ${x.a*x.b}</b><span>Pusiste ${esc(x.v)}</span></div>`).join('')}</div>`:''}
+      <div class="row">${wrong.length?'<button class="btn big sun" data-act="exRepaso">Repasar mis fallos</button>':''}<button class="btn big ${wrong.length?'ghost':'leaf'}" data-act="examen">Otro examen</button><button class="btn ghost" data-act="home">Inicio</button>${eggs?`<button class="btn sun" data-act="goHatch">Abrir huevo 🥚 (${eggs})</button>`:''}</div>
+    </div></div>`;
+  show('result');
+  const cells=$$('#exGrid span'), quick=reduced(), step=110, answers=R.answers.slice();
+  const reveal=()=>{
+    const box=$('#exReveal'), t=$('#exTitle'); if(!box||!t) return;
+    t.textContent=g.l==='Matrícula de honor'?'¡Matrícula de honor!':`¡${g.l}!`; box.hidden=false;
+    if(e.nota>=9){ Sfx.star(); FX.rain(220); } else if(e.nota>=5){ Sfx.combo(); FX.burst(innerWidth/2,innerHeight/3,60); } else Sfx.bad();
+  };
+  answers.forEach((x,i)=>{ const f=()=>{ const c=cells[i]; if(!c||!c.isConnected) return; c.classList.add(x.ok?'ok':'bad'); c.textContent=x.ok?'✅':'❌'; if(!quick) (x.ok?Sfx.key:Sfx.tick)(); }; quick?f():setTimeout(f,350+i*step); });
+  quick?reveal():setTimeout(reveal,350+answers.length*step+450);
 }
 
 /* ================= carrera del rayo ================= */
@@ -1896,7 +2077,7 @@ function renderShop(){
   const skin=p.skin&&SKINS[p.skin]?p.skin:'mar';
   const skinCard=id=>{ const s=SKINS[id], own=id==='mar'||!!p.items['skin_'+id], on=skin===id;
     return `<div class="item ${on?'on':''}"><span class="swatch" style="background:linear-gradient(135deg,${s.sw[0]},${s.sw[1]})"></span><b>${s.n}</b>
-      ${on?'<span class="tag">✅ Puesto</span>':own?`<button class="btn leaf" data-act="useSkin" data-id="${id}">Poner</button>`:`<button class="btn sun" data-act="buySkin" data-id="${id}" ${p.coins>=s.price?'':'disabled'}>${s.price} 🪙</button>`}</div>`; };
+      ${on?'<span class="tag">✅ Puesto</span>':own?`<button class="btn leaf" data-act="useSkin" data-id="${id}">Poner</button>`:s.exam?'<span class="tag lock">🔒 Se gana con un 10 en el examen de todas las tablas</span>':`<button class="btn sun" data-act="buySkin" data-id="${id}" ${p.coins>=s.price?'':'disabled'}>${s.price} 🪙</button>`}</div>`; };
   const accCard=id=>{ const a=ACC[id], own=!!p.items['acc_'+id], on=p.acc===id;
     return `<div class="item ${on?'on':''}"><span class="prev">${petFig(p.comp,id)}</span><b>${a.n}</b>
       ${on?`<button class="btn ghost" data-act="accOff">Quitar</button>`:own?`<button class="btn leaf" data-act="useAcc" data-id="${id}">Poner</button>`:`<button class="btn sun" data-act="buyAcc" data-id="${id}" ${p.coins>=a.price?'':'disabled'}>${a.price} 🪙</button>`}</div>`; };
@@ -1957,6 +2138,13 @@ function renderParents(){
       <div class="tchips">${TABLES.map(t=>`<button class="tchip ${f.includes(t)?'sel':''}" data-act="focusT" data-t="${t}">×${t}</button>`).join('')}</div>
       ${p.focus?'<div class="row" style="justify-content:flex-start"><button class="btn ghost sm" data-act="focusAuto">Volver a automático</button></div>':''}</div>
     <div class="panel"><h2 style="margin-bottom:8px">Por tabla</h2><div class="ovx"><table class="ttable"><thead><tr><th>Tabla</th><th>Acierto</th><th></th><th>Tiempo</th><th>Oro</th><th>Islas</th><th>Ceros</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+    <div class="panel" style="display:grid;gap:10px"><h2>Exámenes 📝</h2>
+      ${(()=>{ const ex=Object.entries(p.items).filter(([k])=>k.startsWith('ex_')).map(([k,v])=>{ const [d,t,ok,n,secs]=String(v).split('|'); return {id:parseInt(k.slice(3),36)||0,d,t,ok:+ok,n:+n,secs:+secs}; }).sort((a,b)=>b.id-a.id);
+        if(!ex.length) return '<p class="muted" style="margin:0">Todavía no ha hecho ninguno. Lo pide ella desde el botón «Examen» del inicio cuando se vea preparada.</p>';
+        const types=['all',...TABLES.map(t=>'t'+t),'zero'].filter(t=>bestNota(p,t)!=null);
+        return `<div class="chips">${types.map(t=>`<span class="chip">${examName(t)}: ${fmtNota(bestNota(p,t))}${p.items['dip_'+t]?' 🎓':''}</span>`).join('')}</div>
+          <div class="exam-list">${ex.slice(0,12).map(x=>{ const nota=Math.round(x.ok/x.n*20)/2; return `<div><span>${x.d.slice(8,10)}/${x.d.slice(5,7)}</span><b>${fmtNota(nota)} · ${gradeInfo(nota).l}</b><span>${examName(x.t)}</span><span>${x.ok}/${x.n} bien</span><span>⏱ ${mmss(x.secs)}</span></div>`; }).join('')}</div>`; })()}
+    </div>
     <div class="panel" style="display:grid;gap:10px"><h2>Vigiladas 👀</h2>
       <p class="muted" style="margin:0">Cuando la misma multiplicación se le escapa varias veces (3 fallos en total y 2 de los últimos 5 intentos), el juego para, se la enseña en grande con un truco y le pide escribirla y después recordarla sin mirar. Luego sale más en el Repaso mágico y en las batallas hasta que la acierta 3 veces seguidas.</p>
       ${(()=>{ const ws=Object.entries(p.facts).filter(([,x])=>(x.a||0)>0).sort((a,b)=>(b[1].a||0)-(a[1].a||0)); return ws.length?`<div class="watch">${ws.map(([k,x])=>{ const [a,b]=k.split('x'); const ok=(x.h||'').endsWith('111'); return `<div><b>${a} × ${b} = ${a*b}</b><span>${x.a} ${x.a===1?'toque':'toques'} de atención</span><span>Últimas: ${(x.h||'').slice(-5).split('').map(c=>c==='1'?'✅':'❌').join('')||'–'}</span><span>${ok?'🎉 Ya la acierta seguido':'Sigue vigilada'}</span></div>`; }).join('')}</div>`:'<p class="muted" style="margin:0">Todavía ninguna. Aparecerán aquí cuando falle la misma varias veces.</p>'; })()}
@@ -2009,6 +2197,11 @@ const ACT={
   lockedP(d){ toast(`🔒 Primero gana una estrella en la isla del ${d.t}`); },
   jefe(){ openJefe(); },
   jefeGo(){ startJefe(); },
+  examen(){ openExam(); },
+  exType(d){ EXSEL.type=d.v; openExam(); },
+  exT(d){ EXSEL.t=+d.t; openExam(); },
+  exGo(){ startExam(EXSEL.type==='tabla'?'t'+EXSEL.t:EXSEL.type); },
+  exRepaso(){ if(EXFAIL.length) beginRound({mode:'repaso',input:'pad',qtime:0,queue:EXFAIL.map(q=>mkQ(q.a,q.b,q.flip))}); },
   repaso(){ startRepaso(); },
   rayo(){ openRayo(); },
   rayoT(d){ const t=+d.t; if(RSEL.has(t)) RSEL.delete(t); else RSEL.add(t); renderRayoSheet(); },
@@ -2029,7 +2222,7 @@ const ACT={
   eggTap(){ eggTap(); },
   hatchDone(){ closeModal(); if(screen==='pets'||screen==='result') renderPets(); else if(screen==='home') renderHome(); else if(screen==='shop') renderShop(); },
   shop(){ renderShop(); },
-  buySkin(d){ const s=SKINS[d.id]; if(s) buy(s.price,'skin_'+d.id,()=>{ cur.skin=d.id; },`🎨 ¡Nuevo tema: ${s.n}!`); },
+  buySkin(d){ const s=SKINS[d.id]; if(s&&!s.exam) buy(s.price,'skin_'+d.id,()=>{ cur.skin=d.id; },`🎨 ¡Nuevo tema: ${s.n}!`); },
   useSkin(d){ cur.skin=d.id; touch(cur); renderShop(); },
   buyAcc(d){ const a=ACC[d.id]; if(a) buy(a.price,'acc_'+d.id,()=>{ cur.acc=d.id; },`${a.e} ¡${a.n} para ${PET[cur.comp].n}!`); },
   useAcc(d){ cur.acc=d.id; touch(cur); renderShop(); },
