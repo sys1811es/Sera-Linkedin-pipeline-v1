@@ -465,6 +465,22 @@ details.tabla summary::-webkit-details-marker{display:none}
 .tchip.wide{grid-column:1/-1;font-size:1.15rem}
 .ttable tr.focus td{background:#fff3cf}
 
+/* ---------- toque de atención ---------- */
+.ex-panel.attn{gap:10px;border:5px solid var(--sun);box-shadow:0 10px 0 var(--sun-deep)}
+.attn-badge{justify-self:center;background:var(--sun);color:var(--ink);font-family:var(--font-display);font-weight:800;font-size:1.5rem;padding:4px 18px;border-radius:99px;box-shadow:0 4px 0 var(--sun-deep)}
+.attn-badge.ok{background:var(--leaf);color:#fff;box-shadow:0 4px 0 var(--leaf-deep)}
+.attn-p{margin:0;font-size:1.1rem;line-height:1.35}
+.attn-eq{font-family:var(--font-display);font-weight:800;font-size:clamp(3rem,10vmin,5rem);line-height:1.05}
+.attn-eq b{color:var(--coral-deep);display:inline-block;animation:glow 1.4s ease-in-out infinite}
+.attn-eq b.hid{color:var(--ink-soft);animation:none}
+@keyframes glow{0%,100%{transform:scale(1);text-shadow:none}50%{transform:scale(1.12);text-shadow:0 0 18px rgba(255,196,46,.95)}}
+.attn-in{justify-self:center;min-width:3.2em;padding:2px 14px;border-radius:18px;background:var(--sand);font-family:var(--font-display);font-weight:800;font-size:2.4rem;line-height:1.2;color:var(--sea-deep)}
+.attn-in.bad{animation:shake .4s}
+.apad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:340px;width:100%;margin:0 auto}
+.apad .key{height:clamp(44px,6.2vh,62px);font-size:1.7rem;border-radius:18px}
+.watch{display:grid;gap:8px}
+.watch div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#fff;border-radius:16px;padding:8px 14px}
+.watch b{font-family:var(--font-display);font-size:1.2rem}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 @keyframes jump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-28px) scale(1.08,.95)}60%{transform:translateY(0) scale(1.05,.92)}100%{transform:translateY(0) scale(1)}}
@@ -759,9 +775,9 @@ function addDiff(m,a,b,t){
   for(const d of b.days) if(!a.days.includes(d)&&!m.days.includes(d)){ m.days.push(d); ch=true; }
   for(const id in b.pets){ const y=b.pets[id], x=a.pets[id]||{n:0,xp:0}, dn=(y.n||0)-(x.n||0), dx=(y.xp||0)-(x.xp||0);
     if(dn||dx){ const q=m.pets[id]||(m.pets[id]={n:0,xp:0}); q.n+=dn; q.xp+=dx; ch=true; } }
-  for(const k in b.facts){ const y=b.facts[k], x=a.facts[k]||{c:0,w:0,l:0,k:0,ms:0,t:0};
-    if(y.t!==x.t||y.c!==x.c||y.w!==x.w||y.l!==x.l){ const q=m.facts[k]||(m.facts[k]={c:0,w:0,l:0,k:0,ms:0,t:0});
-      q.c+=(y.c||0)-(x.c||0); q.w+=(y.w||0)-(x.w||0); q.l=y.l||0; q.k=y.k||0; q.ms=y.ms||0; q.t=y.t||0; ch=true; } }
+  for(const k in b.facts){ const y=b.facts[k], x=a.facts[k]||{c:0,w:0,l:0,k:0,ms:0,t:0,a:0,h:''};
+    if(y.t!==x.t||y.c!==x.c||y.w!==x.w||y.l!==x.l||(y.a||0)!==(x.a||0)){ const q=m.facts[k]||(m.facts[k]={c:0,w:0,l:0,k:0,ms:0,t:0,a:0,h:''});
+      q.c+=(y.c||0)-(x.c||0); q.w+=(y.w||0)-(x.w||0); q.a=(q.a||0)+(y.a||0)-(x.a||0); q.l=y.l||0; q.k=y.k||0; q.ms=y.ms||0; q.t=y.t||0; q.h=y.h||''; ch=true; } }
   if(b.daily&&JSON.stringify(b.daily)!==JSON.stringify(a.daily)){ m.daily=clone(b.daily); ch=true; }
   for(const k of PREFS) if(getPref(b,k)!==getPref(a,k)){ m.prefs[k]={v:getPref(b,k),t:t||Date.now()}; ch=true; }
   return ch;
@@ -783,7 +799,7 @@ function combine(base,contribs){
     for(const d of (x.days||[])) if(!v.days.includes(d)) v.days.push(d);
     for(const id in (x.pets||{})){ const a=x.pets[id]||{}; const q=v.pets[id]||(v.pets[id]={n:0,xp:0}); q.n+=a.n||0; q.xp+=a.xp||0; }
     for(const k in (x.facts||{})){ const a=x.facts[k]||{}; const f=v.facts[k]||(v.facts[k]={c:0,w:0,k:0,l:0,t:0,ms:0});
-      f.c+=a.c||0; f.w+=a.w||0; if((a.t||0)>(f.t||0)){ f.l=a.l||0; f.k=a.k||0; f.ms=a.ms||0; f.t=a.t; } }
+      f.c+=a.c||0; f.w+=a.w||0; f.a=(f.a||0)+(a.a||0); if((a.t||0)>(f.t||0)){ f.l=a.l||0; f.k=a.k||0; f.ms=a.ms||0; f.t=a.t; f.h=a.h||''; } }
     const d=x.daily;
     if(d&&d.date){ if(!v.daily||d.date>v.daily.date) v.daily=clone(d); else if(d.date===v.daily.date){ v.daily.prog=Math.max(v.daily.prog||0,d.prog||0); v.daily.done=!!(v.daily.done||d.done); } }
     for(const k in (x.prefs||{})){ const pr=x.prefs[k]; if(pr&&(pr.t||0)>(prefT[k]||0)){ prefT[k]=pr.t; setPref(v,k,pr.v); } }
@@ -1078,7 +1094,7 @@ function checkMedals(p){
 }
 function medalToast(list){ if(list&&list.length) setTimeout(()=>toast(`${list[0].ic} Medalla nueva: ${list[0].name} (+10 🪙)`),400); }
 function recordFact(p,a,b,ok,ms){
-  const k=fk(a,b); const f=p.facts[k]||(p.facts[k]={c:0,w:0,k:0,l:0,t:0,ms:0}); f.t=Date.now();
+  const k=fk(a,b); const f=p.facts[k]||(p.facts[k]={c:0,w:0,k:0,l:0,t:0,ms:0,a:0,h:''}); f.t=Date.now(); f.h=((f.h||'')+(ok?'1':'0')).slice(-8);
   if(ok){ f.c++; f.k++; f.ms=f.ms?Math.round(f.ms*0.7+ms*0.3):ms; const need=[1,2,3][f.l]; if(f.l<3&&f.k>=need){ f.l++; f.k=0; return f.l; } }
   else { f.w++; f.k=0; if(f.l>1) f.l--; }
   return 0;
@@ -1150,6 +1166,8 @@ function homeLine(p){
   const d=p.daily, f=focusTables(p), B=bossFor((p.isl.jefe||0)+1);
   if(p.eggs>0||p.geggs>0) return `¡${esc(p.name)}, tienes huevos sin abrir! Ve a Mascotas.`;
   if(!d.done) return `¡Hola, ${esc(p.name)}! Misión de hoy: ${esc(missionText(d)).toLowerCase()}. ¡Hay un huevo de premio!`;
+  const wc=watchList(p).length;
+  if(wc&&Math.random()<0.6) return `Tienes ${wc===1?'una multiplicación vigilada':wc+' multiplicaciones vigiladas'} 👀. ¿Las cazamos en el Repaso mágico?`;
   if(Math.random()<0.5) return `${B.e} ${esc(B.n)} te reta con ${focusText(f)}. ¿Te atreves?`;
   const pt=TABLES.find(t=>(p.isl[t]||0)>=1&&(p.isl['e'+t]||0)<3);
   if(pt) return `¿Exploramos el planeta del ${pt}? Allí hay cuentas como ${pt} × 40.`;
@@ -1188,7 +1206,7 @@ function renderHome(){
         <button class="mode m-isl" data-act="map"><span class="mi">🏝️</span><span class="mt">Las Islas</span><span class="ms">⭐ ${starsTotal(p)} de 24</span></button>
         <button class="mode m-gal" data-act="galaxy">${nb('galaxia')}<span class="mi">🪐</span><span class="mt">Galaxia de los Ceros</span><span class="ms">⭐ ${planetStars(p)} de 24 · como 40 × 7</span></button>
         <button class="mode m-jefe" data-act="jefe">${nb('jefe')}<span class="mi">${B.e}</span><span class="mt">Batalla</span><span class="ms">${esc(B.n)} · nivel ${B.level}</span></button>
-        <button class="mode m-rep" data-act="repaso"><span class="mi">🔮</span><span class="mt">Repaso mágico</span><span class="ms">Las que más te cuestan</span></button>
+        <button class="mode m-rep" data-act="repaso"><span class="mi">🔮</span><span class="mt">Repaso mágico</span><span class="ms">${(n=>n?`👀 ${n} ${n===1?'vigilada':'vigiladas'}`:'Las que más te cuestan')(watchList(p).length)}</span></button>
         <button class="mode m-ray" data-act="rayo"><span class="mi">⚡</span><span class="mt">Carrera del rayo</span><span class="ms">Récord: ${p.best.rayo} en 60 s</span></button>
         <button class="mode m-alb" data-act="album"><span class="mi">📖</span><span class="mt">Mi álbum</span><span class="ms">${albumCount(p,1)+zeroCount(p,1)} de 144 casillas</span></button>
         <button class="mode m-pet" data-act="pets">${p.eggs||p.geggs?`<span class="badge">🥚 ${p.eggs+p.geggs}</span>`:''}<span class="mi">🐾</span><span class="mt">Mascotas</span><span class="ms">${petCount(p)} de ${PETS.length}</span></button>
@@ -1281,6 +1299,7 @@ function pickRepaso(p,n){
     if(f&&f.w) w*=1+Math.min(3,f.w/Math.max(1,f.c));
     const days=f&&f.t?(now-f.t)/864e5:2; w*=1+Math.min(3,days*0.5);
     if(foc.includes(a)) w*=2.5;
+    if(f&&f.a&&!(f.h||'').endsWith('111')) w*=3;
     pool.push({a,b,w});
   };
   for(const a of tabs) for(const b of MULTS) add(a,b,1);
@@ -1295,6 +1314,8 @@ function nextRayoQ(prev){
 function nextBossQ(){
   const p=cur, prev=R.queue[R.idx];
   if(R.retry.length&&R.retry[0].at<=R.queue.length){ const r=R.retry.shift(); return mkQ(r.a,r.b,Math.random()<0.3); }
+  const wl=watchList(p).filter(k=>k!==fk(prev?prev.a:0,prev?prev.b:0));
+  if(wl.length&&Math.random()<0.25){ const [wa,wb]=pick(wl).split('x').map(Number); return mkQ(wa,wb,Math.random()<0.3); }
   const zeroOK=R.level>=3&&TABLES.some(t=>(p.isl['e'+t]||0)>=1);
   let a,b,g=0;
   do{
@@ -1342,7 +1363,7 @@ function openJefe(){
 function beginRound(cfg){
   const p=cur; closeModal(); clearRound();
   R=Object.assign({idx:0,base:cfg.queue.length,okFirst:0,seen:new Set(),requeued:0,combo:0,maxCombo:0,coins:0,xp:0,t0:Date.now(),typed:'',locked:true,done:false,
-    lvl0:levelInfo(p.xp).n,pet0:petLevel((p.pets[p.comp]||{xp:0}).xp),albumUps:[0,0,0,0],marks:[],missionDone:false,nextT:0},cfg);
+    lvl0:levelInfo(p.xp).n,pet0:petLevel((p.pets[p.comp]||{xp:0}).xp),albumUps:[0,0,0,0],marks:[],missionDone:false,nextT:0,attn:new Set(),saved:[]},cfg);
   if(R.mode==='rayo'){ R.queue=[nextRayoQ(null)]; R.base=0; R.end=Date.now()+RAYO_TIME; }
   if(R.mode==='jefe'){ R.queue=[nextBossQ()]; R.base=0; }
   $('#pProg').innerHTML='';
@@ -1363,7 +1384,7 @@ function beginRound(cfg){
   show('play'); showQ(); startLoop();
 }
 function updBoss(){ $('#pBossHp').style.width=(R.hp/R.maxHp*100)+'%'; $('#pBossHpTxt').textContent=`${R.hp}/${R.maxHp}`; }
-function clearRound(){ if(R){ clearTimeout(R.nextT); R.done=true; } cancelAnimationFrame(raf); }
+function clearRound(){ if(R){ clearTimeout(R.nextT); R.done=true; } A=null; cancelAnimationFrame(raf); }
 function setAns(txt,cls){ const a=$('#pAns'); a.textContent=txt; a.className='ans'+(cls?' '+cls:''); }
 function renderProg(){
   const el=$('#pProg');
@@ -1467,12 +1488,12 @@ function submit(v){
       bump($('#pBossE'),'attack'); bump($('#s-play'),'flash-red');
       setAns(v==null?'⏰':v,'bad');
       R.retry.push({a:q.a,b:q.b,at:R.queue.length+2});
-      R.nextT=setTimeout(()=>showExplain(q,v),650);
+      R.nextT=setTimeout(()=>explainOrAttend(q,v),650);
     } else {
       setAns(v==null?'⏰':v,'bad');
       if(first&&R.requeued<5){ R.queue.push(mkQ(q.a,q.b,q.flip)); R.requeued++; }
       renderProg();
-      R.nextT=setTimeout(()=>showExplain(q,v),550);
+      R.nextT=setTimeout(()=>explainOrAttend(q,v),550);
     }
   }
   saveLocal();
@@ -1525,6 +1546,97 @@ function showExplain(q,v){
   ex.hidden=false;
 }
 function explainOk(){ $('#pExplain').hidden=true; if(R&&R.mode==='jefe'&&R.hearts<=0) return finishRound(); nextQ(); }
+/* ---------- toque de atención: solo cuando la misma multiplicación se escapa varias veces ---------- */
+let A=null;
+const MEMO={
+  '8x8':'Ocho por ocho, sesenta y cuatro: ¡las casillas de un tablero de ajedrez!',
+  '7x8':'5, 6, 7, 8 → 56 = 7 × 8. ¡Los números en fila!',
+  '6x8':'8 × 6: piensa en 8 × 5 = 40 y súmale otro 8 → 48.',
+  '5x8':'8 × 5 = 40, la mitad de 8 × 10 = 80.',
+  '4x8':'4 × 8: el doble de 8 es 16 y el doble de 16 es 32.',
+  '3x8':'8 × 3 = 24, igual que 4 × 6: ¡las horas que tiene un día!',
+  '8x9':'9 × 8: 8 × 10 = 80, quítale 8 → 72.',
+  '4x4':'4 × 4: el doble de 4 es 8 y el doble de 8 es 16.',
+  '4x6':'4 × 6 = 24, ¡las horas que tiene un día!',
+  '4x7':'4 × 7 = 28, ¡los días que tiene febrero! Doble de 7 = 14, doble de 14 = 28.',
+  '4x9':'9 × 4 = 36: empieza por 3, uno menos que 4, y 3 + 6 = 9.',
+  '6x6':'Seis por seis, treinta y seis. ¡Rima!',
+  '6x7':'6 × 7: 6 × 6 = 36 y un 6 más → 42.',
+  '7x7':'7 × 7 = 49, justo uno antes de 50.',
+  '3x7':'7 × 3 = 21: 7, 14, 21.',
+  '3x9':'9 × 3 = 27: empieza por 2, uno menos que 3, y 2 + 7 = 9.',
+  '6x9':'9 × 6 = 54: empieza por 5, uno menos que 6, y 5 + 4 = 9.',
+  '7x9':'9 × 7 = 63: empieza por 6, uno menos que 7, y 6 + 3 = 9.',
+  '9x9':'9 × 9 = 81: 9 × 10 = 90 y le quitas 9.'
+};
+function memoTip(a,b){
+  if(b>=20&&b%10===0) return `Tapa el 0: ${a} × ${b/10} = ${a*b/10}, y le pones el 0 → ${a*b}.`;
+  return MEMO[Math.min(a,b)+'x'+Math.max(a,b)]||tipFor(a,b);
+}
+// Se ha escapado al menos 3 veces en total y 2 de las últimas 5 (o, si hay poco historial, falla mucho)
+function needsAttention(f){
+  if(!f||f.w<3) return false;
+  const h=f.h||'', recent=(h.slice(-5).match(/0/g)||[]).length;
+  return recent>=2||(h.length<=2&&f.w/(f.c+f.w)>=0.35);
+}
+// Multiplicaciones vigiladas: tuvieron toque de atención y aún no se han acertado 3 veces seguidas
+const watchList=p=>Object.keys(p.facts).filter(k=>{ const f=p.facts[k]; return (f.a||0)>0&&!(f.h||'').endsWith('111'); });
+function say(t){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    const u=new SpeechSynthesisUtterance(t); u.lang='es-ES'; u.rate=0.9;
+    const vs=speechSynthesis.getVoices(); const v=vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang)); if(v) u.voice=v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+function explainOrAttend(q,v){
+  if(!R||R.done) return;
+  const key=fk(q.a,q.b), f=cur.facts[key];
+  if(R.mode!=='rayo'&&!R.attn.has(key)&&needsAttention(f)){ R.attn.add(key); f.a=(f.a||0)+1; saveLocal(); showAttention(q); }
+  else showExplain(q,v);
+}
+function showAttention(q){
+  A={q,step:1,typed:'',retry:false};
+  $('#pBubble').textContent='¡Esta la vamos a cazar!';
+  renderAttention();
+  const x=q.flip?q.b:q.a, y=q.flip?q.a:q.b;
+  if(cur.set.sound) say(`${x} por ${y}, ${q.ans}`);
+}
+function renderAttention(){
+  const q=A.q, x=q.flip?q.b:q.a, y=q.flip?q.a:q.b, f=cur.facts[fk(q.a,q.b)]||{w:0};
+  let body;
+  if(A.step===1) body=`<div class="attn-badge">👀 ¡Ojo con esta!</div>
+    <p class="attn-p">${A.retry?'¡Casi! Mírala otra vez con calma.':`Se te ha escapado ${f.w} veces. Vamos a guardarla en tu memoria.`}</p>
+    <div class="attn-eq">${x} × ${y} = <b>${q.ans}</b></div>
+    <div class="ex-tip">💡 ${memoTip(q.a,q.b)}</div>
+    <p class="attn-p"><b>Paso 1:</b> mírala bien y escribe tú el resultado.</p>`;
+  else if(A.step===2) body=`<div class="attn-badge">🙈 Ahora sin mirar</div>
+    <p class="attn-p">Lo hemos tapado. ¿Te acuerdas?</p>
+    <div class="attn-eq">${x} × ${y} = <b class="hid">?</b></div>
+    <p class="attn-p"><b>Paso 2:</b> escribe el resultado de memoria.</p>`;
+  else body=`<div class="attn-badge ok">🧠 ¡Guardada en tu memoria!</div>
+    <div class="attn-eq">${x} × ${y} = <b>${q.ans}</b></div>
+    <p class="attn-p">¡Muy bien! Te la volveré a preguntar pronto para que no se escape.</p>`;
+  const tail=A.step<3
+    ?`<div class="attn-in" id="aIn">${A.typed||'&nbsp;'}</div><div class="apad">${[1,2,3,4,5,6,7,8,9].map(k=>`<button class="key" data-act="akey" data-k="${k}">${k}</button>`).join('')}<button class="key del" data-act="akey" data-k="del" aria-label="Borrar">⌫</button><button class="key" data-act="akey" data-k="0">0</button><button class="key go" data-act="akey" data-k="ok" aria-label="Comprobar">✓</button></div>`
+    :`<button class="btn big leaf wide" data-act="attnDone">${R.mode==='jefe'&&R.hearts<=0?'Ver cómo ha ido':'¡Seguir!'}</button>`;
+  const ex=$('#pExplain'); ex.innerHTML=`<div class="ex-panel attn">${body}${tail}</div>`; ex.hidden=false;
+}
+function attnKey(k){
+  if(!A||A.step>=3) return;
+  if(k==='ok'){
+    if(!A.typed) return;
+    if(+A.typed===A.q.ans){
+      A.step++; A.typed=''; A.retry=false; Sfx.good();
+      if(A.step===3){ const q=A.q; R.saved.push(q); Sfx.star(); renderAttention(); FX.at($('#pExplain .ex-panel'),50); if(cur.set.sound) say(`${q.flip?q.b:q.a} por ${q.flip?q.a:q.b}, ${q.ans}`); return; }
+      renderAttention(); return;
+    }
+    Sfx.bad(); A.typed=''; A.retry=true; A.step=1; renderAttention(); bump($('#aIn'),'bad'); return;
+  }
+  if(k==='del') A.typed=A.typed.slice(0,-1); else if(A.typed.length<3) A.typed=(A.typed==='0'?'':A.typed)+k;
+  Sfx.key(); const el=$('#aIn'); if(el) el.innerHTML=A.typed||'&nbsp;';
+}
+function attnDone(){ A=null; $('#pExplain').hidden=true; if(R&&R.mode==='jefe'&&R.hearts<=0) return finishRound(); nextQ(); }
 function nextQ(){
   if(!R||R.done) return; clearTimeout(R.nextT);
   if(R.mode==='rayo'){ if(Date.now()>=R.end) return finishRound(); R.queue.push(nextRayoQ(R.queue[R.idx])); R.idx++; showQ(); return; }
@@ -1612,6 +1724,7 @@ function renderResult(res){
   if(res.pet>R.pet0) rw.push([PET[p.comp].e,`¡${PET[p.comp].n} sube a nivel ${res.pet}!`]);
   if(res.guardian) rw.push([PET[res.guardian].e,`¡${PET[res.guardian].n} se une a tu equipo!`]);
   if(R.missionDone) rw.push(['📜','¡Misión del día cumplida! +1 🥚']);
+  if(R.saved.length) rw.push(['🧠',`Guardada${R.saved.length>1?'s':''} en tu memoria: ${R.saved.map(q=>`${q.a} × ${q.b} = ${q.ans}`).join(', ')}`]);
   for(const m of res.medals) rw.push([m.ic,`Medalla nueva: ${m.name} (+10 🪙)`]);
   let btns='';
   if(R.mode==='isla'||R.mode==='planeta'){
@@ -1844,6 +1957,10 @@ function renderParents(){
       <div class="tchips">${TABLES.map(t=>`<button class="tchip ${f.includes(t)?'sel':''}" data-act="focusT" data-t="${t}">×${t}</button>`).join('')}</div>
       ${p.focus?'<div class="row" style="justify-content:flex-start"><button class="btn ghost sm" data-act="focusAuto">Volver a automático</button></div>':''}</div>
     <div class="panel"><h2 style="margin-bottom:8px">Por tabla</h2><div class="ovx"><table class="ttable"><thead><tr><th>Tabla</th><th>Acierto</th><th></th><th>Tiempo</th><th>Oro</th><th>Islas</th><th>Ceros</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+    <div class="panel" style="display:grid;gap:10px"><h2>Vigiladas 👀</h2>
+      <p class="muted" style="margin:0">Cuando la misma multiplicación se le escapa varias veces (3 fallos en total y 2 de los últimos 5 intentos), el juego para, se la enseña en grande con un truco y le pide escribirla y después recordarla sin mirar. Luego sale más en el Repaso mágico y en las batallas hasta que la acierta 3 veces seguidas.</p>
+      ${(()=>{ const ws=Object.entries(p.facts).filter(([,x])=>(x.a||0)>0).sort((a,b)=>(b[1].a||0)-(a[1].a||0)); return ws.length?`<div class="watch">${ws.map(([k,x])=>{ const [a,b]=k.split('x'); const ok=(x.h||'').endsWith('111'); return `<div><b>${a} × ${b} = ${a*b}</b><span>${x.a} ${x.a===1?'toque':'toques'} de atención</span><span>Últimas: ${(x.h||'').slice(-5).split('').map(c=>c==='1'?'✅':'❌').join('')||'–'}</span><span>${ok?'🎉 Ya la acierta seguido':'Sigue vigilada'}</span></div>`; }).join('')}</div>`:'<p class="muted" style="margin:0">Todavía ninguna. Aparecerán aquí cuando falle la misma varias veces.</p>'; })()}
+    </div>
     <div class="panel"><h2 style="margin-bottom:8px">Las que más cuestan</h2>${hard.length?`<div class="chips">${hard.map(o=>{ const [a,b]=o.k.split('x'); return `<span class="chip">${a} × ${b} = ${a*b} · ${o.x.w} ${o.x.w===1?'fallo':'fallos'} de ${o.x.c+o.x.w}</span>`; }).join('')}</div><p class="muted">El Repaso mágico y las batallas sacan más a menudo estas multiplicaciones.</p>`:'<p class="muted">Todavía no hay fallos registrados.</p>'}</div>
     <div class="panel" style="display:grid;gap:10px"><h2>Ajustes</h2>
       <button class="toggle" data-act="sound"><span>Sonidos</span><span class="sw ${p.set.sound?'on':''}"></span></button>
@@ -1927,6 +2044,8 @@ const ACT={
   key(d){ typeKey(d.k); },
   choice(d,el){ chooseAnswer(+d.v,el); },
   explainOk(){ explainOk(); },
+  akey(d){ attnKey(d.k); },
+  attnDone(){ attnDone(); },
   speak(){ if(R&&!R.done) speak(R.queue[R.idx]); },
   quit(){ confirmQuit(); },
   quitYes(){ doQuit(); },
@@ -1944,12 +2063,18 @@ document.addEventListener('click',e=>{
   if(el.disabled) return;
   const fn=ACT[el.dataset.act]; if(!fn) return;
   Sfx.unlock();
-  if(!['key','choice','eggTap','petTap'].includes(el.dataset.act)) Sfx.tap();
+  if(!['key','akey','choice','eggTap','petTap'].includes(el.dataset.act)) Sfx.tap();
   fn(el.dataset,el,e);
 });
 document.addEventListener('keydown',e=>{
   if(screen==='new'&&e.key==='Enter'&&NEW&&NEW.step===1&&document.activeElement&&document.activeElement.id==='newName'){ e.preventDefault(); ACT.newNext(); return; }
   if(screen!=='play'||!R||R.done) return;
+  if(A&&!$('#pExplain').hidden){
+    if(/^[0-9]$/.test(e.key)) attnKey(e.key);
+    else if(e.key==='Backspace'){ e.preventDefault(); attnKey('del'); }
+    else if(e.key==='Enter'){ e.preventDefault(); if(A.step>=3) attnDone(); else attnKey('ok'); }
+    return;
+  }
   if(!$('#pExplain').hidden){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); explainOk(); } return; }
   if(!$('#modal').hidden) return;
   if(R.input==='pad'){
