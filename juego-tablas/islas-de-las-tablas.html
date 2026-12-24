@@ -1,4 +1,6 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Islas de las Tablas</title>
+<meta name="claude:search" content="Juego de las tablas de multiplicar del 2 al 9 pensado para iPad: islas con estrellas, una galaxia con multiplicaciones por decenas, batallas contra jefes, mascotas que salen de huevos y una tienda de colores y gorros. Se responde con un teclado numérico grande o eligiendo entre cuatro opciones. Aspecto de juego infantil colorido, parecido a una app educativa con colección de mascotas.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6,7 +8,7 @@
 <style>
 /* Layout: app de pantalla completa para iPad; cada pantalla es su propia zona de scroll y la de juego reparte pregunta y teclado según la orientación */
 :root{
-  --sea:#1ba6b8; --sea-hi:#45c6d3; --sea-deep:#0c5b70; --sea-ink:#083f50;
+  --sea:#1ba6b8; --sea-hi:#45c6d3; --sea-2:#128ea2; --sea-deep:#0c5b70; --sea-ink:#083f50;
   --sand:#fff3d4; --sand-deep:#efd391; --paper:#fffcf3;
   --ink:#173049; --ink-soft:#56697b;
   --coral:#ff6650; --coral-deep:#cf4532;
@@ -33,7 +35,7 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:
   background:
     radial-gradient(110% 55% at 50% -12%, var(--sea-hi) 0%, transparent 62%),
     repeating-radial-gradient(circle at 0% 100%, transparent 0 26px, rgba(255,255,255,.05) 26px 29px),
-    linear-gradient(180deg, var(--sea) 0%, #128ea2 100%);}
+    linear-gradient(180deg, var(--sea) 0%, var(--sea-2) 100%);}
 .screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
   padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:16px 32px}
 .wrap{max-width:1100px;margin:0 auto}
@@ -359,6 +361,110 @@ details.tabla summary::-webkit-details-marker{display:none}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60}
 .floaty{position:fixed;z-index:65;transform:translateX(-50%);font-family:var(--font-display);font-weight:800;font-size:1.8rem;color:var(--sun);text-shadow:0 3px 0 var(--sun-deep);pointer-events:none;animation:floatup 1s ease forwards;white-space:nowrap}
 
+/* ---------- temas de color (tienda) ---------- */
+:root[data-skin="nieve"]{--sea:#6fb0db;--sea-hi:#cdeaf8;--sea-2:#3f78ad;--sea-deep:#2c5d8a;--sea-ink:#1b3c5e}
+:root[data-skin="galaxia"]{--sea:#3a2a7c;--sea-hi:#6c4fd0;--sea-2:#1a1146;--sea-deep:#2a1d63;--sea-ink:#140d33}
+:root[data-skin="caramelo"]{--sea:#ec7fb5;--sea-hi:#ffc6e0;--sea-2:#c4528f;--sea-deep:#a8437a;--sea-ink:#6e2550}
+:root[data-skin="bosque"]{--sea:#3aa265;--sea-hi:#8fd99f;--sea-2:#1f7044;--sea-deep:#1d6a40;--sea-ink:#11422a}
+:root[data-skin="volcan"]{--sea:#ec6e3a;--sea-hi:#ffb36b;--sea-2:#a8381a;--sea-deep:#8a2a12;--sea-ink:#5a1a0a}
+:root[data-skin="galaxia"] #app{background:
+  radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 40% 80%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 85% 65%,#fff 50%,transparent 51%),
+  radial-gradient(110% 55% at 50% -12%,var(--sea-hi) 0%,transparent 62%),linear-gradient(180deg,var(--sea) 0%,var(--sea-2) 100%);
+  background-size:220px 220px,180px 180px,260px 260px,200px 200px,100% 100%,100% 100%}
+#snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#snow i{position:absolute;top:-24px;color:#fff;opacity:.85;font-style:normal;animation:fall linear infinite;text-shadow:0 0 4px rgba(255,255,255,.7)}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px) rotate(200deg)}}
+
+/* ---------- inicio: 9 modos ---------- */
+@media (min-width:640px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mode{min-height:clamp(112px,15vh,150px)}
+.m-gal{--b:#4a2fa0;--bd:#2c1a6b}
+.m-jefe{--b:#b8336a;--bd:#7e1f47}
+.m-shop{--b:#2f8fd6;--bd:#1b5f99}
+
+/* ---------- mascota con adorno y brillo ---------- */
+.petfig{position:relative;display:inline-block;line-height:1}
+.petfig .acc{position:absolute;left:50%;top:-.36em;transform:translateX(-50%) rotate(-10deg);font-size:.52em;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+.petfig.shiny .pf-e{filter:hue-rotate(150deg) saturate(1.5) brightness(1.05) drop-shadow(0 0 .07em #ffd23f) drop-shadow(0 0 .02em #fff)}
+.petfig.shiny::after{content:"✨";position:absolute;right:-.3em;top:-.1em;font-size:.4em;animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.news-hero{font-size:5rem;line-height:1;text-align:center;padding-top:18px}
+.news-list{display:grid;gap:10px}
+.news-list>div{display:flex;gap:12px;align-items:flex-start;background:var(--sand);border-radius:18px;padding:10px 14px}
+.news-list span{font-size:1.8rem;line-height:1.2}
+.news-list p{margin:0;font-size:1.05rem;line-height:1.35}
+.news-list .gift{background:#ffeeb8}
+
+/* ---------- galaxia ---------- */
+.space{background:
+  radial-gradient(1.5px 1.5px at 15% 25%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 65% 15%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 35% 75%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 80% 60%,#fff 50%,transparent 51%),
+  radial-gradient(90% 60% at 50% 0%,#4b2c9c 0%,transparent 70%),linear-gradient(180deg,#1d1250,#0b0726);
+  background-size:230px 230px,170px 170px,270px 270px,190px 190px,100% 100%,100% 100%}
+.space .topbar h1{text-shadow:0 3px 0 #0b0726}
+.space .hint{color:#e4dcff}
+.space .stars i{color:rgba(255,255,255,.22)}
+.planets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px;padding-bottom:44px}
+@media (min-width:640px){.planets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.planet{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.planet:nth-child(even){transform:translateY(28px)}
+.orb{position:relative;width:78%;max-width:170px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.6) 0 9%,transparent 34%),var(--pc);
+  box-shadow:inset -14px -18px 0 rgba(0,0,0,.22),0 0 32px rgba(190,170,255,.3);animation:float 6s ease-in-out infinite}
+.planet:nth-child(3n) .orb{animation-delay:-2s}.planet:nth-child(2n) .orb{animation-delay:-3.6s}
+.orb .ring{position:absolute;left:-16%;right:-16%;top:44%;height:16%;border:4px solid rgba(255,255,255,.55);border-radius:50%;transform:rotate(-14deg);pointer-events:none}
+.pl-pet{position:relative;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1}
+.pl-num{position:absolute;top:-8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--paper);color:var(--ink);font-family:var(--font-display);font-weight:800;font-size:1.05rem;padding:0 10px;border-radius:99px;box-shadow:0 3px 0 var(--sand-deep);z-index:1}
+.planet.locked .orb{filter:grayscale(1) brightness(.55)}
+.planet:active .orb{filter:brightness(.9)}
+.mini.z{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* ---------- batalla ---------- */
+.boss{display:flex;align-items:center;gap:14px;background:rgba(8,40,52,.32);border-radius:24px;padding:8px 18px 8px 12px;max-width:100%}
+.boss-e{font-size:clamp(52px,9vmin,92px);line-height:1;display:inline-block}
+.boss-e.hit{animation:shake .4s ease}
+.boss-e.attack{animation:lunge .5s ease}
+.boss-info{min-width:0;display:grid;gap:6px}
+.boss-info b{color:#fff;font-family:var(--font-display);font-size:1.3rem;text-shadow:0 2px 0 var(--sea-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp{width:min(260px,50vw);height:18px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.15)}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#ff5a4a,#ff9a3c);border-radius:inherit;transition:width .35s ease}
+.hp-txt{color:#fff;font-size:.9rem;font-variant-numeric:tabular-nums}
+.hearts-row{font-size:1.9rem;letter-spacing:2px}
+.play.flash-red{animation:flashred .5s ease}
+@keyframes flashred{0%,100%{background-color:transparent}30%{background-color:rgba(255,70,60,.35)}}
+@keyframes lunge{0%{transform:scale(1)}40%{transform:scale(1.35) translateY(14px)}100%{transform:scale(1)}}
+.boss-big{font-size:clamp(90px,22vw,140px);line-height:1}
+.boss-big.ko{filter:grayscale(.5);transform:rotate(-15deg)}
+
+/* ---------- tienda ---------- */
+.shop-sec{margin-bottom:26px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.item{background:var(--paper);border-radius:22px;padding:14px;display:grid;gap:10px;justify-items:center;align-content:start;text-align:center;box-shadow:0 5px 0 var(--sand-deep);border:3px solid transparent;min-width:0}
+.item.on{border-color:var(--leaf)}
+.item b{font-family:var(--font-display);font-size:1.12rem;line-height:1.15}
+.item .btn{min-height:46px;font-size:1.05rem;padding-inline:.9em;width:100%}
+.item .tag{font-weight:800;color:var(--leaf-deep);min-height:46px;display:grid;place-items:center}
+.swatch{width:84px;height:84px;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 4px 0 rgba(0,0,0,.08)}
+.item .prev{font-size:3.4rem;line-height:1;padding-top:14px}
+.egg-mini.gold,.egg.gold{background:radial-gradient(circle at 30% 30%,#fff 0 8%,transparent 9%),radial-gradient(circle at 66% 56%,#fff6c9 0 9%,transparent 10%),radial-gradient(circle at 36% 72%,#ffe27a 0 8%,transparent 9%),linear-gradient(160deg,#fff4c4,#ffc93b 60%,#e0a100)}
+.egg.gold{box-shadow:inset -16px -20px 0 rgba(0,0,0,.08),0 14px 0 rgba(8,63,80,.25),0 0 40px rgba(255,214,90,.7)}
+
+/* ---------- álbum con pestañas y explicaciones con ceros ---------- */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tab{min-height:48px;padding:0 18px;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;font-family:var(--font-display);font-weight:700;font-size:1.1rem}
+.tab.on{background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--sand-deep)}
+.bars{display:inline-grid;gap:4px;justify-content:center;margin:0 auto}
+.bars .br{display:flex;gap:4px}
+.bars i{width:8px;height:26px;border-radius:3px;background:var(--sea)}
+.bars .br:nth-child(2n) i{background:var(--coral)}
+.zsteps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-family:var(--font-display);font-weight:800;font-size:1.4rem}
+.zsteps span{background:var(--sand);border-radius:14px;padding:4px 12px}
+.zsteps .arrow{background:none}
+.zsteps .z{color:var(--coral-deep)}
+.tchip.wide{grid-column:1/-1;font-size:1.15rem}
+.ttable tr.focus td{background:#fff3cf}
+
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 @keyframes jump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-28px) scale(1.08,.95)}60%{transform:translateY(0) scale(1.05,.92)}100%{transform:translateY(0) scale(1)}}
@@ -378,10 +484,13 @@ details.tabla summary::-webkit-details-marker{display:none}
 </style>
 
 <div id="app">
+  <div id="snow" hidden aria-hidden="true"></div>
   <section id="s-players" class="screen" hidden></section>
   <section id="s-new" class="screen" hidden></section>
   <section id="s-home" class="screen" hidden></section>
   <section id="s-map" class="screen" hidden></section>
+  <section id="s-galaxy" class="screen space" hidden></section>
+  <section id="s-shop" class="screen" hidden></section>
   <section id="s-play" class="screen play" hidden>
     <header class="play-top">
       <button class="icon-btn" data-act="quit" aria-label="Salir de la ronda">✕</button>
@@ -390,6 +499,7 @@ details.tabla summary::-webkit-details-marker{display:none}
     </header>
     <div class="tbar" id="pTbar" hidden><i id="pTbarFill"></i></div>
     <div class="stage">
+      <div class="boss" id="pBoss" hidden><span class="boss-e" id="pBossE"></span><div class="boss-info"><b id="pBossN"></b><div class="hp"><i id="pBossHp"></i></div><span class="hp-txt">Vida: <span id="pBossHpTxt"></span></span></div></div>
       <div class="combo" id="pCombo" hidden></div>
       <div class="qcard" id="pCard">
         <span id="qa">2</span><span class="op">×</span><span id="qb">2</span><span class="eq">=</span><span class="ans" id="pAns">?</span>
@@ -431,8 +541,11 @@ const reduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: red
 /* ================= datos del juego ================= */
 const TABLES=[2,3,4,5,6,7,8,9];
 const MULTS=[1,2,3,4,5,6,7,8,9,10];
+const TENS=[10,20,30,40,50,60,70,80,90];   // preguntas de los planetas
+const ZALB=[20,30,40,50,60,70,80,90];      // casillas nuevas del álbum (el ×10 ya está en el álbum normal)
 const NEED={1:7,2:8,3:9};
-const QTIME=10000, RAYO_TIME=60000, EGG_COST=30;
+const NEEDP={1:6,2:7,3:8};                 // de 9 preguntas
+const QTIME=10000, PTIME=15000, RAYO_TIME=60000, EGG_COST=30, GOLD_EGG=80;
 
 const ISLANDS={
   2:{name:'Prado Saltarín',g:'conejo',c:'#7fd36a',tip:'La tabla del 2 es el doble: 2 × 6 es 6 + 6 = 12.'},
@@ -443,6 +556,16 @@ const ISLANDS={
   7:{name:'Torre del Búho',g:'buho',c:'#9da2ec',tip:'La más traviesa. Truco secreto: 5, 6, 7, 8 → 56 = 7 × 8.'},
   8:{name:'Arrecife del Pulpo',g:'pulpo',c:'#f69bba',tip:'El pulpo tiene 8 brazos. La del 8 es doble, doble y doble: 8 × 3 → 3, 6, 12, 24.'},
   9:{name:'Nubes Arcoíris',g:'unicornio',c:'#d1b3f4',tip:'Truco del 9: las cifras del resultado suman 9. 9 × 4 = 36 → 3 + 6 = 9.'}
+};
+const PLANETS={
+  2:{name:'Planeta Tornillo',g:'robot',c:'#a9bccd'},
+  3:{name:'Planeta Verdoso',g:'alien',c:'#7fd88a'},
+  4:{name:'Planeta Brasas',g:'dragoncito',c:'#ff9a62'},
+  5:{name:'Luna Plateada',g:'lobo',c:'#c3cdf7'},
+  6:{name:'Planeta Océano',g:'calamar',c:'#55c2ee'},
+  7:{name:'Planeta Píxel',g:'marciano',c:'#bb86ff'},
+  8:{name:'Anillo de Cometas',g:'cometa',c:'#6ea6ff'},
+  9:{name:'Nebulosa Rosa',g:'dinoneb',c:'#ff8cc6'}
 };
 
 const PETS=[
@@ -457,27 +580,67 @@ const PETS=[
   {id:'mariposa',e:'🦋',n:'Alas',r:'rara'},{id:'delfin',e:'🐬',n:'Splash',r:'rara'},{id:'flamenco',e:'🦩',n:'Flami',r:'rara'},
   {id:'leon',e:'🦁',n:'Melenas',r:'epica'},{id:'tigre',e:'🐯',n:'Rayas',r:'epica'},{id:'jirafa',e:'🦒',n:'Cuellilarga',r:'epica'},
   {id:'ballena',e:'🐳',n:'Azulita',r:'epica'},{id:'loro',e:'🦜',n:'Charlatán',r:'epica'},
-  {id:'dragon',e:'🐉',n:'Dragón Dorado',r:'legendaria'},{id:'dino',e:'🦖',n:'Rex',r:'legendaria'},{id:'pavo',e:'🦚',n:'Abanico',r:'legendaria'}
+  {id:'dragon',e:'🐉',n:'Dragón Dorado',r:'legendaria'},{id:'dino',e:'🦖',n:'Rex',r:'legendaria'},{id:'pavo',e:'🦚',n:'Abanico',r:'legendaria'},
+  {id:'robot',e:'🤖',n:'Robi',r:'cosmico',t:2},{id:'alien',e:'👽',n:'Zorg',r:'cosmico',t:3},
+  {id:'dragoncito',e:'🐲',n:'Chispa',r:'cosmico',t:4},{id:'lobo',e:'🐺',n:'Aullido',r:'cosmico',t:5},
+  {id:'calamar',e:'🦑',n:'Tinta',r:'cosmico',t:6},{id:'marciano',e:'👾',n:'Píxel',r:'cosmico',t:7},
+  {id:'cometa',e:'🐋',n:'Cometa',r:'cosmico',t:8},{id:'dinoneb',e:'🦕',n:'Nebulosa',r:'cosmico',t:9}
 ];
+const ORIG_IDS=PETS.filter(x=>x.r!=='cosmico').map(x=>x.id); // las 30 de la primera temporada
+for(const b of PETS.filter(x=>['comun','rara','epica','legendaria'].includes(x.r))) PETS.push({id:b.id+'_s',e:b.e,n:b.n+' brillante',r:'brillo',base:b.r,shiny:true});
 const PET=Object.fromEntries(PETS.map(p=>[p.id,p]));
 const RAR={
   guardian:{l:'Guardián',pl:'Guardianes de las islas',c:'#0c5b70',hint:'Consigue las 3 estrellas de una isla'},
+  cosmico:{l:'Guardián cósmico',pl:'Guardianes cósmicos',c:'#4a2fa0',hint:'Consigue las 3 estrellas de un planeta'},
   comun:{l:'Común',pl:'Comunes',c:'#4f8f3a',hint:'Salen mucho de los huevos'},
   rara:{l:'Rara',pl:'Raras',c:'#2f7fd1',hint:'Salen a veces'},
   epica:{l:'Épica',pl:'Épicas',c:'#9b4fd6',hint:'Salen poco'},
-  legendaria:{l:'¡Legendaria!',pl:'Legendarias',c:'#d99500',hint:'¡Muy difíciles de encontrar!'}
+  legendaria:{l:'¡Legendaria!',pl:'Legendarias',c:'#d99500',hint:'¡Muy difíciles de encontrar!'},
+  brillo:{l:'¡Brillante!',pl:'Brillantes',c:'#c98a00',hint:'Casi nunca salen de un huevo normal. El huevo dorado siempre trae una'}
 };
 const STARTERS=['gato','perro','hamster'];
 const AVATARS=['🌟','🌈','🦋','🌸','🍓','🍉','🚀','⚽','🎨','🎸','🐠','🍦'];
+
+const BOSSES=[
+  {e:'🐊',n:'Coco el Gruñón'},{e:'🦂',n:'Escorpio'},{e:'🦈',n:'Tiburón Tablero'},
+  {e:'🦍',n:'Gorila Gigante'},{e:'🐻',n:'Oso Mandón'},{e:'🦣',n:'Mamut Milenario'}
+];
+function bossFor(level){
+  const b=BOSSES[(level-1)%BOSSES.length], lap=Math.floor((level-1)/BOSSES.length);
+  return{e:b.e,n:b.n+(lap?' '+['','II','III','IV','V'][Math.min(lap,4)]:''),level,hp:Math.min(24,10+2*(level-1)),qtime:Math.max(7000,12000-(level-1)*500)};
+}
+
+const SKINS={
+  mar:{n:'Mar turquesa',price:0,sw:['#1ba6b8','#0c5b70']},
+  nieve:{n:'Nieve de Navidad',price:100,sw:['#bfe3f5','#2c5d8a']},
+  galaxia:{n:'Galaxia',price:150,sw:['#6c4fd0','#140d33']},
+  caramelo:{n:'Caramelo',price:150,sw:['#ffc6e0','#a8437a']},
+  bosque:{n:'Bosque encantado',price:150,sw:['#8fd99f','#1d6a40']},
+  volcan:{n:'Volcán',price:200,sw:['#ffb36b','#8a2a12']}
+};
+const ACC={
+  estrella:{e:'⭐',n:'Estrella de Navidad',price:60},
+  lazo:{e:'🎀',n:'Lazo',price:40},
+  flor:{e:'🌸',n:'Flor',price:40},
+  gorra:{e:'🧢',n:'Gorra',price:60},
+  pamela:{e:'👒',n:'Pamela',price:60},
+  birrete:{e:'🎓',n:'Birrete',price:80},
+  chistera:{e:'🎩',n:'Chistera',price:90},
+  corona:{e:'👑',n:'Corona',price:120}
+};
 
 const MISSIONS={
   aciertos:{txt:'Consigue 25 aciertos',goal:25},
   combo:{txt:'Haz una racha de 8 seguidas',goal:8},
   repaso:{txt:'Completa un Repaso mágico',goal:1},
   isla:{txt:'Juega 2 rondas en las islas',goal:2},
-  rayo:{txt:'Juega una Carrera del rayo',goal:1}
+  rayo:{txt:'Juega una Carrera del rayo',goal:1},
+  tabla:{txt:'Consigue 12 aciertos de tu tabla a reforzar',goal:12},
+  jefe:{txt:'Gana una batalla contra un jefe',goal:1},
+  planeta:{txt:'Juega 2 rondas en la Galaxia',goal:2}
 };
-const MISSION_IDS=Object.keys(MISSIONS);
+const MISSION_PICK=['aciertos','combo','repaso','isla','rayo','tabla','tabla','jefe','planeta','planeta'];
+const missionText=d=>d.type==='tabla'?`Consigue 12 aciertos de la tabla del ${d.t||8}`:MISSIONS[d.type].txt;
 
 const TITLES=['🌱 Semilla','🌿 Brote','🍀 Trébol','🌷 Flor','🌻 Girasol','🌳 Árbol','🍎 Árbol frutal','🌈 Arcoíris','⭐ Estrella','🌙 Luna','☀️ Sol','👑 Leyenda'];
 const xpAt=n=>50*(n-1)*n;
@@ -488,9 +651,25 @@ function petLevel(xp){let n=1;while(n<PET_LV.length&&xp>=PET_LV[n])n++;return n;
 const fk=(a,b)=>a+'x'+b;
 const lvl=(p,a,b)=>(p.facts[fk(a,b)]||{}).l||0;
 const guardiansOwned=p=>PETS.filter(x=>x.r==='guardian'&&p.pets[x.id]).length;
+const cosmicOwned=p=>PETS.filter(x=>x.r==='cosmico'&&p.pets[x.id]).length;
+const shinyCount=p=>PETS.filter(x=>x.shiny&&p.pets[x.id]).length;
 const petCount=p=>Object.keys(p.pets).filter(id=>PET[id]).length;
 const albumCount=(p,min)=>{let n=0;for(const a of TABLES)for(const b of MULTS)if(lvl(p,a,b)>=min)n++;return n;};
+const zeroCount=(p,min)=>{let n=0;for(const a of TABLES)for(const b of ZALB)if(lvl(p,a,b)>=min)n++;return n;};
 const starsTotal=p=>TABLES.reduce((s,t)=>s+(p.isl[t]||0),0);
+const planetStars=p=>TABLES.reduce((s,t)=>s+(p.isl['e'+t]||0),0);
+// Tablas a reforzar: las que elige un adulto o, si no, las dos con menos aciertos, nivel y velocidad
+function focusTables(p){
+  if(p.focus){ const f=String(p.focus).split(',').map(Number).filter(t=>TABLES.includes(t)); if(f.length) return f; }
+  const sc=TABLES.map(t=>{
+    let c=0,w=0,lv=0,ms=0,n=0;
+    for(const b of MULTS){ const f=p.facts[fk(t,b)]; if(f){ c+=f.c; w+=f.w; lv+=f.l; if(f.ms){ ms+=f.ms; n++; } } }
+    const acc=c+w>=4?c/(c+w):0.5, speed=n?Math.min(1,Math.max(0,(15-ms/n/1000)/12)):0.5;
+    return{t,s:acc*0.5+(lv/30)*0.2+speed*0.3};
+  }).sort((a,b)=>a.s-b.s);
+  return[sc[0].t,sc[1].t];
+}
+const focusText=f=>f.length===1?`la tabla del ${f[0]}`:`las tablas del ${f.slice(0,-1).join(', ')} y del ${f[f.length-1]}`;
 
 const MEDALS=[
   {id:'first',ic:'👣',name:'Primer paso',desc:'Acierta tu primera multiplicación',test:p=>p.stats.ok>=1},
@@ -518,14 +697,25 @@ const MEDALS=[
   {id:'g8',ic:'👑',name:'Guardianes al completo',desc:'Los 8 guardianes son tus amigos',test:p=>guardiansOwned(p)>=8},
   {id:'r35',ic:'🌠',name:'Estrella fugaz',desc:'35 aciertos en una Carrera del rayo',test:p=>p.best.rayo>=35},
   {id:'ok1000',ic:'🏆',name:'Mil aciertos',desc:'¡1000 aciertos!',test:p=>p.stats.ok>=1000},
-  {id:'pets30',ic:'🎪',name:'Zoo completo',desc:'Reúne las 30 mascotas',test:p=>petCount(p)>=PETS.length},
-  {id:'gold80',ic:'🌟',name:'Álbum de oro',desc:'Las 80 casillas del álbum en oro',test:p=>albumCount(p,3)>=80}
+  {id:'pets30',ic:'🎪',name:'Zoo completo',desc:'Reúne las 30 mascotas de la primera temporada',test:p=>ORIG_IDS.every(id=>p.pets[id])},
+  {id:'gold80',ic:'🌟',name:'Álbum de oro',desc:'Las 80 casillas del álbum en oro',test:p=>albumCount(p,3)>=80},
+  {id:'p1',ic:'🪐',name:'Primer planeta',desc:'Consigue una estrella en un planeta',test:p=>TABLES.some(t=>(p.isl['e'+t]||0)>=1)},
+  {id:'boss1',ic:'⚔️',name:'Cazajefes',desc:'Derrota a tu primer jefe',test:p=>(p.isl.jefe||0)>=1},
+  {id:'shop1',ic:'🛍️',name:'De compras',desc:'Compra algo en la tienda',test:p=>Object.entries(p.items).some(([k,v])=>(k.startsWith('skin_')||k.startsWith('acc_'))&&v>1)},
+  {id:'shiny1',ic:'✨',name:'¡Brillante!',desc:'Consigue una mascota brillante',test:p=>shinyCount(p)>=1},
+  {id:'t4',ic:'4️⃣',name:'Tabla del 4 dominada',desc:'Todas las del 4 en plata o en oro',test:p=>MULTS.every(b=>lvl(p,4,b)>=2)},
+  {id:'t8',ic:'8️⃣',name:'Tabla del 8 dominada',desc:'Todas las del 8 en plata o en oro',test:p=>MULTS.every(b=>lvl(p,8,b)>=2)},
+  {id:'cg1',ic:'🛸',name:'Guardián cósmico',desc:'Haz amistad con un guardián de la Galaxia',test:p=>cosmicOwned(p)>=1},
+  {id:'boss5',ic:'🛡️',name:'Leyenda de las batallas',desc:'Derrota a 5 jefes',test:p=>(p.isl.jefe||0)>=5},
+  {id:'z20',ic:'0️⃣',name:'Maestría de los ceros',desc:'20 casillas con ceros en oro',test:p=>zeroCount(p,3)>=20},
+  {id:'shiny10',ic:'💫',name:'Colección brillante',desc:'Reúne 10 mascotas brillantes',test:p=>shinyCount(p)>=10},
+  {id:'cg8',ic:'🌌',name:'Galaxia completa',desc:'Los 8 guardianes cósmicos son tus amigos',test:p=>cosmicOwned(p)>=8}
 ];
 
 const GOOD=['¡Bien!','¡Genial!','¡Eso es!','¡Toma ya!','¡Perfecto!','¡Muy bien!','¡Qué crack!','¡Bravo!','¡Lo sabías!','¡Correcto!'];
 const BAD=['¡Casi! Mira el truco.','Esta se resiste. ¡Mírala bien!','No pasa nada, ¡así se aprende!','¡Uy! Vamos a verla juntos.'];
 const START=['¡Tú puedes!','¡Vamos allá!','¡A por ellas!','¡Estoy contigo!'];
-const PET_TALK=['¡Me encanta jugar contigo!','¿Sabías que 7 × 8 = 56? ¡5, 6, 7, 8!','¡Ji, ji! ¡Cosquillas no!','¡Juntos vamos a por todas las islas!','Cuantas más aciertas, más grande me hago.','¿Abrimos un huevo? ¡Quiero amigos!','El orden no importa: 3 × 8 es igual que 8 × 3.','Por 10 es facilísimo: le pones un 0 detrás.'];
+const PET_TALK=['¡Me encanta jugar contigo!','¿Sabías que 7 × 8 = 56? ¡5, 6, 7, 8!','¡Ji, ji! ¡Cosquillas no!','Cuantas más aciertas, más grande me hago.','El orden no importa: 3 × 8 es igual que 8 × 3.','¿Sabías que 4 × 70 = 280? Tapa el 0: 4 × 7 = 28, y le pones el 0.','Los jefes tiemblan cuando respondes rápido.','En la tienda hay gorros… ¿me compras uno?','La del 8 es doble, doble y doble: 8 × 6 → 12, 24, 48.','La del 4 es el doble del doble: 4 × 8 → 16 → 32.'];
 
 /* ================= guardado ================= */
 // Cada perfil tiene una base fija (perfiles/<id>) y un aporte por dispositivo (aportes/<id>.<dispositivo>).
@@ -534,14 +724,14 @@ const LS_KEY='islas-tablas-v1';
 const S={players:{},sync:{},remoteBase:{},remoteAportes:{},remoteV1:{},deleted:{},lastId:null,dev:null,db:null,synced:false,readOnly:false,
   pendingBase:new Set(),dirty:new Set(),pendingDel:new Set(),writing:new Set(),timer:0,retries:0,parentOk:false};
 let cur=null, screen='players', R=null, raf=0, H=null, NEW=null, RSEL=new Set();
-const CNT=['coins','xp','eggs'];
+const CNT=['coins','xp','eggs','geggs'];
 const SCNT=['ans','ok','ms','rounds','play','perfect','fast','hatched','missions'];
-const PREFS=['comp','name','avatar','sound','voice'];
+const PREFS=['comp','name','avatar','sound','voice','skin','acc','focus'];
 const getPref=(p,k)=>(k==='sound'||k==='voice')?p.set[k]:p[k];
 const setPref=(p,k,v)=>{ if(k==='sound'||k==='voice') p.set[k]=v; else p[k]=v; };
 const rid=pre=>pre+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-function defaults(){return{v:1,coins:0,xp:0,isl:{},facts:{},pets:{},comp:null,eggs:0,medals:{},best:{rayo:0},days:[],daily:null,
+function defaults(){return{v:1,coins:0,xp:0,isl:{},facts:{},pets:{},comp:null,eggs:0,geggs:0,medals:{},items:{},skin:'mar',acc:'',focus:'',best:{rayo:0},days:[],daily:null,
   stats:{ans:0,ok:0,ms:0,rounds:0,play:0,maxCombo:0,perfect:0,fast:0,hatched:0,missions:0,bestStreak:0},set:{sound:true,voice:false}};}
 function normalize(p){
   const d=defaults();
@@ -553,7 +743,7 @@ function normalize(p){
   if(!p.comp||!p.pets[p.comp]||!PET[p.comp]){ p.comp=Object.keys(p.pets).find(id=>PET[id])||'gato'; if(!p.pets[p.comp]) p.pets[p.comp]={n:1,xp:0}; }
   return p;
 }
-function emptyContrib(pid,dev){ return{pid,dev:dev||S.dev,seq:0,t:0,c:{},m:{},isl:{},medals:{},days:[],pets:{},facts:{},daily:null,prefs:{}}; }
+function emptyContrib(pid,dev){ return{pid,dev:dev||S.dev,seq:0,t:0,c:{},m:{},isl:{},medals:{},items:{},days:[],pets:{},facts:{},daily:null,prefs:{}}; }
 function fixContrib(x,pid){ const e=emptyContrib(pid); for(const k in e) if(x[k]==null&&k!=='daily') x[k]=e[k]; return x; }
 // Añade a un aporte lo que ha cambiado del estado "a" al estado "b"
 function addDiff(m,a,b,t){
@@ -565,6 +755,7 @@ function addDiff(m,a,b,t){
   mx('maxCombo',a.stats.maxCombo,b.stats.maxCombo); mx('bestStreak',a.stats.bestStreak,b.stats.bestStreak); mx('rayo',a.best.rayo,b.best.rayo);
   for(const k in b.isl){ const y=b.isl[k]||0; if(y>(a.isl[k]||0)&&y>(m.isl[k]||0)){ m.isl[k]=y; ch=true; } }
   for(const id in b.medals) if(!a.medals[id]&&!m.medals[id]){ m.medals[id]=b.medals[id]; ch=true; }
+  for(const id in b.items) if(!a.items[id]&&!m.items[id]){ m.items[id]=b.items[id]; ch=true; }
   for(const d of b.days) if(!a.days.includes(d)&&!m.days.includes(d)){ m.days.push(d); ch=true; }
   for(const id in b.pets){ const y=b.pets[id], x=a.pets[id]||{n:0,xp:0}, dn=(y.n||0)-(x.n||0), dx=(y.xp||0)-(x.xp||0);
     if(dn||dx){ const q=m.pets[id]||(m.pets[id]={n:0,xp:0}); q.n+=dn; q.xp+=dx; ch=true; } }
@@ -588,6 +779,7 @@ function combine(base,contribs){
     v.best.rayo=Math.max(v.best.rayo,m.rayo||0);
     for(const k in (x.isl||{})) v.isl[k]=Math.max(v.isl[k]||0,x.isl[k]||0);
     for(const id in (x.medals||{})) if(!v.medals[id]) v.medals[id]=x.medals[id];
+    for(const id in (x.items||{})) if(!v.items[id]) v.items[id]=x.items[id];
     for(const d of (x.days||[])) if(!v.days.includes(d)) v.days.push(d);
     for(const id in (x.pets||{})){ const a=x.pets[id]||{}; const q=v.pets[id]||(v.pets[id]={n:0,xp:0}); q.n+=a.n||0; q.xp+=a.xp||0; }
     for(const k in (x.facts||{})){ const a=x.facts[k]||{}; const f=v.facts[k]||(v.facts[k]={c:0,w:0,k:0,l:0,t:0,ms:0});
@@ -737,6 +929,7 @@ function refresh(){
   if(screen==='players') keep('players',renderPlayers);
   else if(cur&&screen==='home') keep('home',renderHome);
   else if(cur&&screen==='map') keep('map',renderMap);
+  else if(cur&&screen==='galaxy') keep('galaxy',renderGalaxy);
 }
 
 /* ================= sonido y voz ================= */
@@ -830,23 +1023,45 @@ function show(id){
 /* ================= jugador ================= */
 function newProfile(name,avatar,starter){
   const p=Object.assign({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,avatar,created:Date.now(),updated:Date.now()},defaults());
-  p.coins=10; p.eggs=1; p.pets[starter]={n:1,xp:0}; p.comp=starter; return p;
+  p.coins=10; p.eggs=1; p.pets[starter]={n:1,xp:0}; p.comp=starter; p.items={t2:1}; return p;
 }
 function selectPlayer(id){
   const p=S.players[id]; if(!p) return renderPlayers();
   cur=normalize(p); S.lastId=id; ensureDaily(cur); saveLocal(); renderHome();
+  if(!cur.items.t2) showNews();
+}
+const xmas=()=>{ const d=new Date(), m=d.getMonth(); return m===11||(m===0&&d.getDate()<=7); };
+function showNews(){
+  const gift=xmas();
+  cur.items.t2=Date.now();
+  if(gift){ cur.items.skin_nieve=1; cur.items.acc_estrella=1; cur.skin='nieve'; cur.acc='estrella'; }
+  touch(cur); renderHome();
+  modal(`<div class="mstack"><div class="news-hero">${petFig(cur.comp,cur.acc)}</div>
+    <div style="text-align:center"><div class="eyebrow">Novedades</div><h2>¡Empieza la Temporada 2!</h2></div>
+    <div class="news-list">
+      <div><span>🪐</span><p><b>Galaxia de los Ceros.</b> Multiplicaciones como 40 × 7 = 280 y 8 guardianes nuevos por conocer.</p></div>
+      <div><span>⚔️</span><p><b>Batallas contra jefes.</b> Atacan con las tablas que más te cuestan. Si les ganas, te llevas un cofre.</p></div>
+      <div><span>🛍️</span><p><b>Tienda.</b> Cambia los colores del juego y ponle un gorro a tu compi.</p></div>
+      <div><span>✨</span><p><b>Mascotas brillantes.</b> 22 nuevas, muy difíciles de encontrar.</p></div>
+      ${gift?'<div class="gift"><span>🎁</span><p><b>Regalo de Navidad:</b> el tema Nieve y una estrella para tu compi. ¡Ya los llevas puestos!</p></div>':''}
+    </div>
+    <button class="btn big sun wide" data-act="close">¡A jugar!</button></div>`);
+  Sfx.star(); if(gift) FX.rain(160);
 }
 function ensureDaily(p){
   const t=today();
-  if(!p.daily||p.daily.date!==t){ p.daily={date:t,type:MISSION_IDS[hash(t+p.id)%MISSION_IDS.length],prog:0,done:false}; }
+  if(!p.daily||p.daily.date!==t){ const type=MISSION_PICK[hash(t+p.id)%MISSION_PICK.length]; p.daily={date:t,type,prog:0,done:false}; }
   if(!MISSIONS[p.daily.type]) p.daily.type='aciertos';
+  if(p.daily.type==='tabla'&&!p.daily.t) p.daily.t=focusTables(p)[0];
 }
 function missionEvent(p,ev,val){
   ensureDaily(p); const d=p.daily; if(d.done) return;
   const t=d.type;
   if(t==='aciertos'&&ev==='correct') d.prog++;
+  else if(t==='tabla'&&ev==='correct'&&val&&val.a===d.t) d.prog++;
   else if(t==='combo'&&ev==='combo') d.prog=Math.max(d.prog,val);
-  else if((t==='repaso'||t==='isla'||t==='rayo')&&ev==='round'&&val===t) d.prog++;
+  else if((t==='repaso'||t==='isla'||t==='rayo'||t==='planeta')&&ev==='round'&&val===t) d.prog++;
+  else if(t==='jefe'&&ev==='jefewin') d.prog++;
   else return;
   if(d.prog>=MISSIONS[t].goal){ d.done=true; p.eggs++; p.stats.missions++; if(R) R.missionDone=true; toast('📜 ¡Misión del día cumplida! Ganas un huevo 🥚'); }
 }
@@ -861,26 +1076,42 @@ function streak(p){
 function checkMedals(p){
   const out=[]; for(const m of MEDALS){ if(!p.medals[m.id]&&m.test(p)){ p.medals[m.id]=Date.now(); out.push(m); } } return out;
 }
+function medalToast(list){ if(list&&list.length) setTimeout(()=>toast(`${list[0].ic} Medalla nueva: ${list[0].name} (+10 🪙)`),400); }
 function recordFact(p,a,b,ok,ms){
   const k=fk(a,b); const f=p.facts[k]||(p.facts[k]={c:0,w:0,k:0,l:0,t:0,ms:0}); f.t=Date.now();
   if(ok){ f.c++; f.k++; f.ms=f.ms?Math.round(f.ms*0.7+ms*0.3):ms; const need=[1,2,3][f.l]; if(f.l<3&&f.k>=need){ f.l++; f.k=0; return f.l; } }
   else { f.w++; f.k=0; if(f.l>1) f.l--; }
   return 0;
 }
+function markSeen(k){ if(cur&&!cur.items['visto_'+k]){ cur.items['visto_'+k]=Date.now(); touch(cur); } }
+// Mascota con su adorno y, si es brillante, con su brillo
+function petFig(id,acc){
+  const x=PET[id]||PET.gato, a=acc&&ACC[acc]?`<span class="acc" aria-hidden="true">${ACC[acc].e}</span>`:'';
+  return `<span class="petfig${x.shiny?' shiny':''}"><span class="pf-e">${x.e}</span>${a}</span>`;
+}
+function applySkin(){
+  const s=cur&&SKINS[cur.skin]?cur.skin:'mar';
+  document.documentElement.dataset.skin=s;
+  const sn=$('#snow');
+  if(s==='nieve'&&!reduced()){
+    if(!sn.childElementCount){ let h=''; for(let i=0;i<26;i++) h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${(10+Math.random()*14).toFixed(0)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:${(-Math.random()*14).toFixed(1)}s">❄</i>`; sn.innerHTML=h; }
+    sn.hidden=false;
+  } else sn.hidden=true;
+}
 
 /* ================= pantallas: portada y perfiles ================= */
 function renderPlayers(){
-  cur=null;
+  cur=null; applySkin();
   const list=Object.values(S.players).sort((a,b)=>(b.updated||0)-(a.updated||0));
   const parade=TABLES.map(t=>`<span>${PET[ISLANDS[t].g].e}</span>`).join('');
   let h=`<div class="wrap"><div class="hero"><h1 class="logo">Islas de las <span>Tablas</span></h1>
-    <p>Aprende las tablas del 2 al 9, gana estrellas y haz amistad con los ocho guardianes de las islas.</p>
+    <p>Aprende las tablas del 2 al 9, gana estrellas y haz amistad con los guardianes de las islas y de la Galaxia.</p>
     <div class="parade" aria-hidden="true">${parade}</div></div>`;
   if(!list.length){
     h+=`<div class="row"><button class="btn big sun" data-act="newPlayer">¡Empezar la aventura!</button></div>`;
   } else {
     h+=`<div class="who"><h2>¿Quién juega hoy?</h2><div class="profiles">`+
-      list.map(p=>{ const L=levelInfo(p.xp||0); return `<button class="prof" data-act="pickPlayer" data-id="${esc(p.id)}"><span class="av">${esc(p.avatar||'🌟')}</span><b>${esc(p.name)}</b><small>${L.title} · ⭐ ${starsTotal(p)}/24</small></button>`; }).join('')+
+      list.map(p=>{ const L=levelInfo(p.xp||0); return `<button class="prof" data-act="pickPlayer" data-id="${esc(p.id)}"><span class="av">${esc(p.avatar||'🌟')}</span><b>${esc(p.name)}</b><small>${L.title} · ⭐ ${starsTotal(p)+planetStars(p)}/48</small></button>`; }).join('')+
       `<button class="prof add" data-act="newPlayer"><span class="av">＋</span><b>Nuevo</b><small style="color:#fff">Añadir perfil</small></button></div></div>`;
   }
   h+=`</div>`;
@@ -916,25 +1147,27 @@ function createPlayer(){
 
 /* ================= inicio ================= */
 function homeLine(p){
-  const d=p.daily, m=MISSIONS[d.type];
-  if(p.eggs>0) return `¡${esc(p.name)}, tienes ${p.eggs===1?'un huevo':p.eggs+' huevos'} sin abrir! Ve a Mascotas.`;
-  if(!d.done) return `¡Hola, ${esc(p.name)}! Misión de hoy: ${m.txt.toLowerCase()}. ¡Hay un huevo de premio!`;
-  const started=TABLES.filter(t=>(p.isl[t]||0)>0&&(p.isl[t]||0)<3);
-  const t=started[0]||TABLES.find(t=>(p.isl[t]||0)<3);
-  if(t){ const s=(p.isl[t]||0)+1; return `¿Vamos a por la estrella ${'⭐'.repeat(s)} de la isla del ${t}?`; }
+  const d=p.daily, f=focusTables(p), B=bossFor((p.isl.jefe||0)+1);
+  if(p.eggs>0||p.geggs>0) return `¡${esc(p.name)}, tienes huevos sin abrir! Ve a Mascotas.`;
+  if(!d.done) return `¡Hola, ${esc(p.name)}! Misión de hoy: ${esc(missionText(d)).toLowerCase()}. ¡Hay un huevo de premio!`;
+  if(Math.random()<0.5) return `${B.e} ${esc(B.n)} te reta con ${focusText(f)}. ¿Te atreves?`;
+  const pt=TABLES.find(t=>(p.isl[t]||0)>=1&&(p.isl['e'+t]||0)<3);
+  if(pt) return `¿Exploramos el planeta del ${pt}? Allí hay cuentas como ${pt} × 40.`;
+  const t=TABLES.find(t=>(p.isl[t]||0)<3);
+  if(t) return `¿Vamos a por la estrella ${'⭐'.repeat((p.isl[t]||0)+1)} de la isla del ${t}?`;
   return `¡Eres de leyenda, ${esc(p.name)}! ¿Batimos el récord en la Carrera del rayo?`;
 }
 function renderHome(){
-  const p=cur; ensureDaily(p);
+  const p=cur; ensureDaily(p); applySkin();
   const L=levelInfo(p.xp), pet=PET[p.comp], pp=p.pets[p.comp]||{xp:0}, pl=petLevel(pp.xp);
-  const d=p.daily, m=MISSIONS[d.type], st=streak(p);
-  const nextPet=PET_LV[pl]||null;
+  const d=p.daily, m=MISSIONS[d.type], st=streak(p), nextPet=PET_LV[pl]||null, B=bossFor((p.isl.jefe||0)+1);
+  const nb=k=>p.items['visto_'+k]?'':'<span class="badge">¡Nuevo!</span>';
   const h=`<div class="wrap">
     <div class="topbar">
       <div class="me"><span class="av">${esc(p.avatar)}</span><div class="who-t"><b>${esc(p.name)}</b><small>${L.title} · nivel ${L.n}</small><div class="xpbar" aria-label="Experiencia"><i style="width:${L.pct}%"></i></div></div></div>
       <div class="stats">
         <span class="pill" aria-label="Monedas">🪙 ${p.coins}</span>
-        <span class="pill" aria-label="Huevos">🥚 ${p.eggs}</span>
+        <span class="pill" aria-label="Huevos">🥚 ${p.eggs}${p.geggs?` · ✨ ${p.geggs}`:''}</span>
         <span class="pill" aria-label="Días seguidos">🔥 ${st}</span>
         <button class="icon-btn" data-act="sound" aria-label="Sonido">${p.set.sound?'🔊':'🔇'}</button>
         <button class="icon-btn" data-act="players" aria-label="Cambiar de jugador">👥</button>
@@ -943,20 +1176,23 @@ function renderHome(){
     <div class="home">
       <div class="buddy-card">
         <div class="speech" id="homeSpeech">${homeLine(p)}</div>
-        <button class="buddy-big" id="homePet" data-act="petTap" aria-label="Tu compi ${esc(pet.n)}">${pet.e}</button>
+        <button class="buddy-big" id="homePet" data-act="petTap" aria-label="Tu compi ${esc(pet.n)}">${petFig(p.comp,p.acc)}</button>
         <div><div class="buddy-name">${esc(pet.n)} · nivel ${pl}</div><div class="hearts">${nextPet?`❤️ ${pp.xp}/${nextPet} para el nivel ${pl+1}`:'❤️ ¡Nivel máximo!'}</div></div>
         <div class="panel mission">
           <div class="mh"><span class="eyebrow">📜 Misión del día</span><span>Premio: 🥚</span></div>
-          <div style="font-family:var(--font-display);font-size:1.35rem;line-height:1.15">${d.done?'✅ ¡Cumplida! Mañana habrá otra.':esc(m.txt)}</div>
+          <div style="font-family:var(--font-display);font-size:1.35rem;line-height:1.15">${d.done?'✅ ¡Cumplida! Mañana habrá otra.':esc(missionText(d))}</div>
           ${d.done?'':`<div class="bar"><i style="width:${Math.min(100,Math.round(d.prog/m.goal*100))}%"></i></div><small class="muted">${Math.min(d.prog,m.goal)} de ${m.goal}</small>`}
         </div>
       </div>
       <div class="modes">
-        <button class="mode m-isl" data-act="map"><span class="mi">🏝️</span><span class="mt">Las Islas</span><span class="ms">⭐ ${starsTotal(p)} de 24 estrellas</span></button>
+        <button class="mode m-isl" data-act="map"><span class="mi">🏝️</span><span class="mt">Las Islas</span><span class="ms">⭐ ${starsTotal(p)} de 24</span></button>
+        <button class="mode m-gal" data-act="galaxy">${nb('galaxia')}<span class="mi">🪐</span><span class="mt">Galaxia de los Ceros</span><span class="ms">⭐ ${planetStars(p)} de 24 · como 40 × 7</span></button>
+        <button class="mode m-jefe" data-act="jefe">${nb('jefe')}<span class="mi">${B.e}</span><span class="mt">Batalla</span><span class="ms">${esc(B.n)} · nivel ${B.level}</span></button>
         <button class="mode m-rep" data-act="repaso"><span class="mi">🔮</span><span class="mt">Repaso mágico</span><span class="ms">Las que más te cuestan</span></button>
         <button class="mode m-ray" data-act="rayo"><span class="mi">⚡</span><span class="mt">Carrera del rayo</span><span class="ms">Récord: ${p.best.rayo} en 60 s</span></button>
-        <button class="mode m-alb" data-act="album"><span class="mi">📖</span><span class="mt">Mi álbum</span><span class="ms">${albumCount(p,1)} de 80 casillas</span></button>
-        <button class="mode m-pet" data-act="pets">${p.eggs?`<span class="badge">🥚 ${p.eggs}</span>`:''}<span class="mi">🐾</span><span class="mt">Mascotas</span><span class="ms">${petCount(p)} de ${PETS.length}</span></button>
+        <button class="mode m-alb" data-act="album"><span class="mi">📖</span><span class="mt">Mi álbum</span><span class="ms">${albumCount(p,1)+zeroCount(p,1)} de 144 casillas</span></button>
+        <button class="mode m-pet" data-act="pets">${p.eggs||p.geggs?`<span class="badge">🥚 ${p.eggs+p.geggs}</span>`:''}<span class="mi">🐾</span><span class="mt">Mascotas</span><span class="ms">${petCount(p)} de ${PETS.length}</span></button>
+        <button class="mode m-shop" data-act="shop">${nb('tienda')}<span class="mi">🛍️</span><span class="mt">Tienda</span><span class="ms">Colores y gorros</span></button>
         <button class="mode m-med" data-act="medals"><span class="mi">🏅</span><span class="mt">Medallas</span><span class="ms">${Object.keys(p.medals).length} de ${MEDALS.length}</span></button>
       </div>
     </div>
@@ -970,7 +1206,7 @@ function petTap(el){
   Sfx.combo();
 }
 
-/* ================= mapa ================= */
+/* ================= islas ================= */
 function renderMap(){
   const p=cur;
   const h=`<div class="wrap"><div class="topbar"><button class="icon-btn" data-act="home" aria-label="Inicio">←</button><h1>Las Islas</h1><span class="pill">⭐ ${starsTotal(p)}/24</span><span class="pill">🤝 ${guardiansOwned(p)}/8</span></div>
@@ -981,33 +1217,53 @@ function renderMap(){
         <span class="stars">${[1,2,3].map(s=>`<i class="${st>=s?'on':''}">★</i>`).join('')}</span></button>`; }).join('')}</div></div>`;
   $('#s-map').innerHTML=h; show('map');
 }
+function challengeList(t,st,planet){
+  const ch=planet
+    ?[{s:1,ic:'⭐',t:'Explorar',d:'Elige la respuesta entre cuatro.'},{s:2,ic:'⭐⭐',t:'Escribir',d:'Escribe tú el resultado.'},{s:3,ic:'⭐⭐⭐',t:'Reto cósmico',d:'Contra el reloj: 15 segundos por pregunta.'}]
+    :[{s:1,ic:'⭐',t:'Explorar',d:'Elige la respuesta entre cuatro.'},{s:2,ic:'⭐⭐',t:'Escribir',d:'Escribe tú el resultado.'},{s:3,ic:'⭐⭐⭐',t:'Reto del guardián',d:'Contra el reloj: 10 segundos por pregunta.'}];
+  return ch.map(c=>{ const done=st>=c.s, open=st>=c.s-1;
+    return `<button class="ch ${done?'done':''} ${open?'':'locked'}" data-act="${open?(planet?'playP':'play'):'locked'}" data-t="${t}" data-s="${c.s}">
+      <span class="ch-ic">${c.ic}</span><span class="ch-tx"><b>${c.t}</b><small>${c.d} Necesitas ${planet?NEEDP[c.s]+' de 9':NEED[c.s]+' de 10'} a la primera.</small></span><span class="ch-st">${done?'✅':open?'▶️':'🔒'}</span></button>`; }).join('');
+}
 function openIsland(t){
   const p=cur, I=ISLANDS[t], g=PET[I.g], st=p.isl[t]||0, own=!!p.pets[I.g];
-  const ch=[{s:1,ic:'⭐',t:'Explorar',d:'Elige la respuesta entre cuatro.'},{s:2,ic:'⭐⭐',t:'Escribir',d:'Escribe tú el resultado.'},{s:3,ic:'⭐⭐⭐',t:'Reto del guardián',d:'Contra el reloj: 10 segundos por pregunta.'}];
   modal(`<div class="isheet" style="--ic:${I.c}">
     <div class="ish-head"><span class="ish-pet"><span class="${own?'':'sil'}">${g.e}</span></span><div><div class="eyebrow">Tabla del ${t}</div><h2>${I.name}</h2>
       <p>${own?`${g.n} ya es de tu equipo. ¡Sigue practicando para dejar la tabla en oro!`:'Consigue las 3 estrellas y conocerás al guardián de esta isla.'}</p></div></div>
     <div class="tip"><b>Truco:</b> ${I.tip}</div>
-    <div class="chal">${ch.map(c=>{ const done=st>=c.s, open=st>=c.s-1;
-      return `<button class="ch ${done?'done':''} ${open?'':'locked'}" data-act="${open?'play':'locked'}" data-t="${t}" data-s="${c.s}">
-        <span class="ch-ic">${c.ic}</span><span class="ch-tx"><b>${c.t}</b><small>${c.d} Necesitas ${NEED[c.s]} de 10 a la primera.</small></span><span class="ch-st">${done?'✅':open?'▶️':'🔒'}</span></button>`; }).join('')}</div>
+    <div class="chal">${challengeList(t,st,false)}</div>
     <div><div class="eyebrow" style="margin-bottom:8px">Tu álbum de esta tabla</div><div class="mini">${MULTS.map(b=>`<span class="l${lvl(p,t,b)}">${t}×${b}</span>`).join('')}</div></div>
     <details class="tabla"><summary>📜 Ver la tabla del ${t}</summary><div class="tabla-list">${MULTS.map(b=>`<div><span>${t} × ${b}</span><b>${t*b}</b></div>`).join('')}</div></details>
     <button class="btn ghost wide" data-act="close">Cerrar</button></div>`);
 }
 
+/* ================= galaxia de los ceros ================= */
+function renderGalaxy(){
+  const p=cur; markSeen('galaxia');
+  const h=`<div class="wrap"><div class="topbar"><button class="icon-btn" data-act="home" aria-label="Inicio">←</button><h1>Galaxia de los Ceros</h1><span class="pill">⭐ ${planetStars(p)}/24</span><span class="pill">🛸 ${cosmicOwned(p)}/8</span></div>
+    <p class="hint">En cada planeta se multiplica por 10, 20, 30… hasta 90. Truco: tapa el 0, multiplica y vuelve a ponerlo. 4 × 70 → 4 × 7 = 28 → 280.</p>
+    <div class="planets">${TABLES.map(t=>{ const P=PLANETS[t], g=PET[P.g], st=p.isl['e'+t]||0, own=!!p.pets[P.g], open=(p.isl[t]||0)>=1;
+      return `<button class="planet ${open?'':'locked'}" data-act="${open?'planet':'lockedP'}" data-t="${t}" style="--pc:${P.c}" aria-label="Planeta de la tabla del ${t} con ceros, ${st} estrellas">
+        <span class="orb"><span class="pl-num">${t} × ?0</span><span class="pl-pet ${own?'':'sil'}">${open?g.e:'🔒'}</span><span class="ring"></span></span>
+        <span class="isl-name">${P.name}</span>
+        <span class="stars">${[1,2,3].map(s=>`<i class="${st>=s?'on':''}">★</i>`).join('')}</span></button>`; }).join('')}</div></div>`;
+  $('#s-galaxy').innerHTML=h; show('galaxy');
+}
+function openPlanet(t){
+  const p=cur, P=PLANETS[t], g=PET[P.g], st=p.isl['e'+t]||0, own=!!p.pets[P.g];
+  modal(`<div class="isheet" style="--ic:${P.c}">
+    <div class="ish-head"><span class="ish-pet"><span class="${own?'':'sil'}">${g.e}</span></span><div><div class="eyebrow">Tabla del ${t} con ceros</div><h2>${P.name}</h2>
+      <p>${own?`${g.n} ya es de tu equipo.`:'Consigue las 3 estrellas y conocerás al guardián cósmico de este planeta.'}</p></div></div>
+    <div class="tip"><b>Truco:</b> tapa el 0. ${t} × 70 → ${t} × 7 = ${t*7} → ¡${t*70}!</div>
+    <div class="chal">${challengeList(t,st,true)}</div>
+    <div><div class="eyebrow" style="margin-bottom:8px">Tu álbum de este planeta</div><div class="mini z">${ZALB.map(b=>`<span class="l${lvl(p,t,b)}">${t}×${b}</span>`).join('')}</div></div>
+    <details class="tabla"><summary>📜 Ver la tabla del ${t} con ceros</summary><div class="tabla-list">${TENS.map(b=>`<div><span>${t} × ${b}</span><b>${t*b}</b></div>`).join('')}</div></details>
+    <button class="btn ghost wide" data-act="close">Cerrar</button></div>`);
+}
+
 /* ================= rondas ================= */
 function mkQ(a,b,flip){ return{a,b,ans:a*b,flip:!!flip}; }
-function pickRepaso(p,n){
-  const seen=TABLES.filter(t=>(p.isl[t]||0)>=1||MULTS.some(b=>p.facts[fk(t,b)]));
-  const tabs=seen.length?seen:TABLES, now=Date.now(), pool=[];
-  for(const a of tabs) for(const b of MULTS){
-    const f=p.facts[fk(a,b)]; const l=f?f.l:0; let w=(4-l)*(4-l);
-    if(b===1||b===10) w*=0.25;
-    if(f&&f.w) w*=1+Math.min(3,f.w/Math.max(1,f.c));
-    const days=f&&f.t?(now-f.t)/864e5:2; w*=1+Math.min(3,days*0.5);
-    pool.push({a,b,w});
-  }
+function weightedPick(pool,n){
   const out=[];
   while(out.length<n&&pool.length){
     const tot=pool.reduce((s,x)=>s+x.w,0); let r=Math.random()*tot, i=0;
@@ -1016,14 +1272,44 @@ function pickRepaso(p,n){
   }
   return out;
 }
+function pickRepaso(p,n){
+  const seen=TABLES.filter(t=>(p.isl[t]||0)>=1||MULTS.some(b=>p.facts[fk(t,b)]));
+  const tabs=seen.length?seen:TABLES, foc=focusTables(p), now=Date.now(), pool=[];
+  const add=(a,b,k)=>{
+    const f=p.facts[fk(a,b)]; const l=f?f.l:0; let w=(4-l)*(4-l)*k;
+    if(b===1||b===10) w*=0.25;
+    if(f&&f.w) w*=1+Math.min(3,f.w/Math.max(1,f.c));
+    const days=f&&f.t?(now-f.t)/864e5:2; w*=1+Math.min(3,days*0.5);
+    if(foc.includes(a)) w*=2.5;
+    pool.push({a,b,w});
+  };
+  for(const a of tabs) for(const b of MULTS) add(a,b,1);
+  for(const a of TABLES) if((p.isl['e'+a]||0)>=1) for(const b of ZALB) add(a,b,0.5);
+  return weightedPick(pool,n);
+}
 function nextRayoQ(prev){
   let a,b,g=0;
-  do{ a=pick(R.tables); b=Math.random()<0.15?pick([1,10]):rnd(2,9); g++; }while(prev&&prev.a===a&&prev.b===b&&g<10);
+  do{ a=pick(R.tables); b=R.zeros&&Math.random()<0.35?pick(ZALB):(Math.random()<0.15?pick([1,10]):rnd(2,9)); g++; }while(prev&&prev.a===a&&prev.b===b&&g<10);
+  return mkQ(a,b,Math.random()<0.3);
+}
+function nextBossQ(){
+  const p=cur, prev=R.queue[R.idx];
+  if(R.retry.length&&R.retry[0].at<=R.queue.length){ const r=R.retry.shift(); return mkQ(r.a,r.b,Math.random()<0.3); }
+  const zeroOK=R.level>=3&&TABLES.some(t=>(p.isl['e'+t]||0)>=1);
+  let a,b,g=0;
+  do{
+    a=Math.random()<0.75?pick(R.focus):pick(TABLES);
+    if(zeroOK&&Math.random()<0.2) b=pick(ZALB);
+    else b=weightedPick([2,3,4,5,6,7,8,9].map(x=>({b:x,w:(4-lvl(p,a,x))*(4-lvl(p,a,x))})),1)[0].b;
+    g++;
+  }while(prev&&prev.a===a&&prev.b===b&&g<10);
   return mkQ(a,b,Math.random()<0.3);
 }
 function choicesFor(a,b){
   const ans=a*b, set=new Set([ans]);
-  const c=shuffle([a*(b+1),a*(b-1),(a+1)*b,(a-1)*b,ans+1,ans-1,ans+2,ans-2,ans+10,ans-10,a+b]);
+  const c=b>=20&&b%10===0
+    ?shuffle([a*b/10,a*(b+10),a*(b-10),(a+1)*b,(a-1)*b,ans*10,ans+10,ans-10,ans+100])
+    :shuffle([a*(b+1),a*(b-1),(a+1)*b,(a-1)*b,ans+1,ans-1,ans+2,ans-2,ans+10,ans-10,a+b]);
   for(const x of c){ if(set.size>=4) break; if(x>0&&!set.has(x)) set.add(x); }
   let guard=0; while(set.size<4&&guard<50){ const x=ans+rnd(-6,6); if(x>0) set.add(x); guard++; }
   return shuffle([...set]);
@@ -1032,21 +1318,43 @@ function startIsland(t,star){
   const qs=shuffle(MULTS.slice()).map(b=>mkQ(t,b,star===3&&Math.random()<0.3));
   beginRound({mode:'isla',table:t,star,input:star===1?'choice':'pad',qtime:star===3?QTIME:0,queue:qs});
 }
+function startPlanet(t,star){
+  const qs=shuffle(TENS.slice()).map(b=>mkQ(t,b,star>=2&&Math.random()<0.4));
+  beginRound({mode:'planeta',table:t,star,input:star===1?'choice':'pad',qtime:star===3?PTIME:0,queue:qs});
+}
 function startRepaso(){ beginRound({mode:'repaso',input:'pad',qtime:0,queue:pickRepaso(cur,12).map(f=>mkQ(f.a,f.b,Math.random()<0.25))}); }
-function startRayo(tables){ beginRound({mode:'rayo',input:'pad',qtime:0,queue:[],tables:tables.slice()}); }
+function startRayo(tables,zeros){ beginRound({mode:'rayo',input:'pad',qtime:0,queue:[],tables:tables.slice(),zeros:!!zeros}); }
+function startJefe(){
+  const B=bossFor((cur.isl.jefe||0)+1);
+  beginRound({mode:'jefe',input:'pad',qtime:B.qtime,queue:[],boss:B,level:B.level,hp:B.hp,maxHp:B.hp,hearts:3,focus:focusTables(cur),retry:[],win:false});
+}
+function openJefe(){
+  const p=cur; markSeen('jefe');
+  const B=bossFor((p.isl.jefe||0)+1), f=focusTables(p);
+  modal(`<div class="mstack" style="text-align:center"><div class="boss-big">${B.e}</div>
+    <div><div class="eyebrow">Jefe nivel ${B.level}</div><h2>${esc(B.n)}</h2></div>
+    <p>Ataca con ${focusText(f)}. Cada acierto le quita vida y, si respondes en menos de 3 segundos, ¡el golpe es doble!</p>
+    <p>Tienes <b>3 corazones</b> y ${Math.round(B.qtime/1000)} segundos por pregunta. Cada fallo te quita un corazón.</p>
+    <div class="tip">🎁 Si ganas: un cofre con ${30+10*B.level} monedas y un huevo${B.level%3===0?', más un huevo dorado ✨':''}.</div>
+    <button class="btn big sun wide" data-act="jefeGo">¡A la batalla!</button>
+    <button class="btn ghost wide" data-act="close">Ahora no</button></div>`);
+}
 function beginRound(cfg){
   const p=cur; closeModal(); clearRound();
   R=Object.assign({idx:0,base:cfg.queue.length,okFirst:0,seen:new Set(),requeued:0,combo:0,maxCombo:0,coins:0,xp:0,t0:Date.now(),typed:'',locked:true,done:false,
     lvl0:levelInfo(p.xp).n,pet0:petLevel((p.pets[p.comp]||{xp:0}).xp),albumUps:[0,0,0,0],marks:[],missionDone:false,nextT:0},cfg);
   if(R.mode==='rayo'){ R.queue=[nextRayoQ(null)]; R.base=0; R.end=Date.now()+RAYO_TIME; }
+  if(R.mode==='jefe'){ R.queue=[nextBossQ()]; R.base=0; }
   $('#pProg').innerHTML='';
-  $('#pPet').textContent=PET[p.comp].e;
-  $('#pBubble').textContent=pick(START);
+  $('#pPet').innerHTML=petFig(p.comp,p.acc);
+  $('#pBubble').textContent=R.mode==='jefe'?'¡Vamos a por él!':pick(START);
   $('#pCoins').textContent=p.coins;
   $('#pCombo').hidden=true;
   $('#pExplain').hidden=true;
   $('#pTbar').hidden=!R.qtime;
   $('#pSpeak').hidden=!('speechSynthesis' in window);
+  $('#pBoss').hidden=R.mode!=='jefe';
+  if(R.mode==='jefe'){ $('#pBossE').textContent=R.boss.e; $('#pBossN').textContent=R.boss.n; updBoss(); }
   if(R.input==='pad'){
     $('#pPad').className='pad';
     $('#pPad').innerHTML=[1,2,3,4,5,6,7,8,9].map(k=>`<button class="key" data-act="key" data-k="${k}">${k}</button>`).join('')+
@@ -1054,6 +1362,7 @@ function beginRound(cfg){
   }
   show('play'); showQ(); startLoop();
 }
+function updBoss(){ $('#pBossHp').style.width=(R.hp/R.maxHp*100)+'%'; $('#pBossHpTxt').textContent=`${R.hp}/${R.maxHp}`; }
 function clearRound(){ if(R){ clearTimeout(R.nextT); R.done=true; } cancelAnimationFrame(raf); }
 function setAns(txt,cls){ const a=$('#pAns'); a.textContent=txt; a.className='ans'+(cls?' '+cls:''); }
 function renderProg(){
@@ -1062,6 +1371,7 @@ function renderProg(){
     if(!$('#rTime')){ const sec=Math.max(0,Math.ceil((R.end-Date.now())/1000)); el.innerHTML=`<span class="rt" id="rTime">⏱ ${sec}</span><span class="rs" id="rScore">✔ 0</span>`; }
     $('#rScore').textContent='✔ '+R.okFirst; return;
   }
+  if(R.mode==='jefe'){ el.innerHTML=`<span class="hearts-row" aria-label="${R.hearts} corazones">${'❤️'.repeat(R.hearts)}${'🤍'.repeat(3-R.hearts)}</span>`; return; }
   el.innerHTML=R.queue.map((q,i)=>`<i class="${R.marks[i]||''}${i===R.idx?' now':''}"></i>`).join('');
 }
 function showQ(){
@@ -1111,6 +1421,7 @@ function chooseAnswer(v,el){
   submit(v);
 }
 function addCoins(n){ cur.coins+=n; R.coins+=n; $('#pCoins').textContent=cur.coins; }
+function bump(el,cls){ if(!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 function submit(v){
   if(!R||R.locked||R.done) return;
   R.locked=true;
@@ -1120,22 +1431,29 @@ function submit(v){
   const up=recordFact(p,q.a,q.b,ok,ms); if(up) R.albumUps[up]++;
   if(ok){
     p.stats.ok++; p.stats.ms+=ms;
-    if(first||R.mode==='rayo') R.okFirst++;
+    if(first||R.mode==='rayo'||R.mode==='jefe') R.okFirst++;
     R.marks[R.idx]='ok';
     R.combo++; R.maxCombo=Math.max(R.maxCombo,R.combo); p.stats.maxCombo=Math.max(p.stats.maxCombo,R.combo);
     const fast=ms<2000; if(fast) p.stats.fast++;
     const c=1+(ms<4000?1:0); addCoins(c);
     const xp=10+(fast?5:0); p.xp+=xp; R.xp+=xp;
     const pp=p.pets[p.comp]; if(pp) pp.xp++;
-    missionEvent(p,'correct'); missionEvent(p,'combo',R.combo);
+    missionEvent(p,'correct',q); missionEvent(p,'combo',R.combo);
     setAns(q.ans,'ok'); Sfx.good();
     floatText($('#pAns'),'+'+c+' 🪙');
     const pet=$('#pPet'); pet.className='bpet'; void pet.offsetWidth; pet.className='bpet jump';
     $('#pBubble').textContent=fast?'¡Rapidísimo! ⚡':pick(GOOD);
     let delay=R.mode==='rayo'?380:800;
-    if(R.combo>=3){ const cb=$('#pCombo'); cb.hidden=false; cb.textContent='🔥 ×'+R.combo; cb.classList.remove('pump'); void cb.offsetWidth; cb.classList.add('pump'); }
+    if(R.combo>=3){ const cb=$('#pCombo'); cb.hidden=false; cb.textContent='🔥 ×'+R.combo; bump(cb,'pump'); }
     if(R.combo%5===0){ addCoins(5); Sfx.combo(); FX.at($('#pCard'),40); $('#pBubble').textContent=R.combo>=10?`¡${R.combo} seguidas! ¡Imparable!`:`¡Racha de ${R.combo}! +5 🪙`; delay+=250; }
     if(R.mode==='rayo'){ const sc=$('#rScore'); if(sc) sc.textContent='✔ '+R.okFirst; }
+    if(R.mode==='jefe'){
+      const dmg=ms<3000?2:1, be=$('#pBossE');
+      R.hp=Math.max(0,R.hp-dmg); updBoss(); bump(be,'hit');
+      floatText(be,dmg===2?'¡−2 golpe doble!':'−1');
+      if(dmg===2) $('#pBubble').textContent='¡Golpe doble! 💥';
+      if(R.hp<=0){ R.win=true; Sfx.star(); FX.at(be,90,1.3); R.nextT=setTimeout(finishRound,1000); saveLocal(); return; }
+    }
     R.nextT=setTimeout(nextQ,delay);
   } else {
     R.marks[R.idx]='bad'; R.combo=0; $('#pCombo').hidden=true;
@@ -1144,6 +1462,12 @@ function submit(v){
     if(R.mode==='rayo'){
       setAns(q.ans,'bad'); $('#pBubble').textContent=`Era ${q.ans}. ¡Sigue!`;
       R.nextT=setTimeout(nextQ,1300);
+    } else if(R.mode==='jefe'){
+      R.hearts--; renderProg();
+      bump($('#pBossE'),'attack'); bump($('#s-play'),'flash-red');
+      setAns(v==null?'⏰':v,'bad');
+      R.retry.push({a:q.a,b:q.b,at:R.queue.length+2});
+      R.nextT=setTimeout(()=>showExplain(q,v),650);
     } else {
       setAns(v==null?'⏰':v,'bad');
       if(first&&R.requeued<5){ R.queue.push(mkQ(q.a,q.b,q.flip)); R.requeued++; }
@@ -1154,6 +1478,7 @@ function submit(v){
   saveLocal();
 }
 function tipFor(a,b){
+  if(b>=20&&b%10===0) return `Truco de los ceros: tapa el 0, haz ${a} × ${b/10} = ${a*b/10} y vuelve a ponerle el 0: ${a*b}.`;
   if((a===7&&b===8)||(a===8&&b===7)) return 'Recuerda: 5, 6, 7, 8 → 56 = 7 × 8.';
   if(b===1) return 'Cualquier número por 1 es el mismo número.';
   if(b===10) return `Por 10 es facilísimo: pon un 0 detrás. ${a} → ${a*10}.`;
@@ -1164,11 +1489,20 @@ function tipFor(a,b){
   if(a===9) return `Truco del 9: ${b} × 10 = ${b*10}, quítale ${b} y te da ${a*b}. Y fíjate: ${String(a*b).split('').join(' + ')} = 9.`;
   if(a===6&&b%2===0) return `Con pares, el 6 copia: 6 × ${b} termina en ${b}… ¡${a*b}!`;
   if(b===9) return `${a} × 9 es como ${a} × 10 = ${a*10} quitándole ${a}: ¡${a*9}!`;
+  if((b===4||b===8)&&b<a) return `Usa los dobles: ${a} → ${a*2} → ${a*4}${b===8?` → ${a*8}`:''}. ¡${a} × ${b} = ${a*b}!`;
   if(b<a&&b>=2) return `El orden no importa: ${a} × ${b} es lo mismo que ${b} × ${a}, ¡y esa la tienes en la tabla del ${b}!`;
   if(a===3) return `Por 3 es sumar tres veces: ${b} + ${b} + ${b} = ${a*b}.`;
   return `Cuenta de ${a} en ${a} con los dedos: ${b} saltos te llevan a ${a*b}.`;
 }
 function explainHTML(a,b){
+  if(b>=20&&b%10===0){
+    const k=b/10, rows=Array.from({length:a},()=>`<div class="br">${'<i></i>'.repeat(k)}</div>`).join('');
+    return `<div class="ex-eq">${a} × ${b} = <b>${a*b}</b></div>
+      <div class="zsteps"><span>${a} × ${k} = ${a*k}</span><span class="arrow">→</span><span>${a} × ${b} = ${a*k}<b class="z">0</b></span></div>
+      <div class="bars" aria-label="${a} filas de ${k} barras de 10">${rows}</div>
+      <div class="muted">${a} ${a===1?'fila':'filas'} de ${k} barras de 10 = ${a*k} decenas = ${a*b}</div>
+      <div class="ex-tip">💡 ${tipFor(a,b)}</div>`;
+  }
   const skip=[]; for(let i=1;i<=b;i++) skip.push(a*i);
   const rows=Array.from({length:b},()=>`<div class="dr">${'<i></i>'.repeat(a)}</div>`).join('');
   return `<div class="ex-eq">${a} × ${b} = <b>${a*b}</b></div>
@@ -1179,20 +1513,22 @@ function explainHTML(a,b){
 }
 function showExplain(q,v){
   if(!R||R.done) return;
-  const back=R.requeued&&R.queue.length>R.idx+1&&R.queue.slice(R.idx+1).some(x=>x.a===q.a&&x.b===q.b);
+  const back=R.mode==='jefe'||(R.requeued&&R.queue.length>R.idx+1&&R.queue.slice(R.idx+1).some(x=>x.a===q.a&&x.b===q.b));
+  const lost=R.mode==='jefe'&&R.hearts<=0;
   $('#pBubble').textContent=pick(BAD);
   const ex=$('#pExplain');
-  ex.innerHTML=`<div class="ex-panel"><div class="ex-title">${v==null?'¡Se acabó el tiempo! Mira:':pick(BAD)}</div>
+  ex.innerHTML=`<div class="ex-panel"><div class="ex-title">${R.mode==='jefe'?(lost?'¡Te has quedado sin corazones! Mira:':'¡El jefe te ha dado! Mira:'):v==null?'¡Se acabó el tiempo! Mira:':pick(BAD)}</div>
     ${v!=null?`<div class="ex-you">Has puesto ${esc(v)}.</div>`:''}
     ${explainHTML(q.a,q.b)}
-    ${back?'<div class="muted">🔁 Esta volverá a salir al final de la ronda.</div>':''}
-    <button class="btn big leaf wide" data-act="explainOk">¡Entendido!</button></div>`;
+    ${back&&!lost?`<div class="muted">🔁 ${R.mode==='jefe'?'Esta volverá a salir dentro de poco.':'Esta volverá a salir al final de la ronda.'}</div>`:''}
+    <button class="btn big leaf wide" data-act="explainOk">${lost?'Ver cómo ha ido':'¡Entendido!'}</button></div>`;
   ex.hidden=false;
 }
-function explainOk(){ $('#pExplain').hidden=true; nextQ(); }
+function explainOk(){ $('#pExplain').hidden=true; if(R&&R.mode==='jefe'&&R.hearts<=0) return finishRound(); nextQ(); }
 function nextQ(){
   if(!R||R.done) return; clearTimeout(R.nextT);
   if(R.mode==='rayo'){ if(Date.now()>=R.end) return finishRound(); R.queue.push(nextRayoQ(R.queue[R.idx])); R.idx++; showQ(); return; }
+  if(R.mode==='jefe'){ R.queue.push(nextBossQ()); R.idx++; showQ(); return; }
   R.idx++;
   if(R.idx>=R.queue.length) return finishRound();
   showQ();
@@ -1202,31 +1538,38 @@ function confirmQuit(){
     <div class="row"><button class="btn leaf big" data-act="close">Seguir jugando</button><button class="btn ghost" data-act="quitYes">Salir</button></div></div>`);
 }
 function doQuit(){
-  const back=R&&R.mode==='isla'?'map':'home';
+  const mode=R&&R.mode;
   clearRound(); closeModal(); touch(cur);
-  if(back==='map') renderMap(); else renderHome();
+  if(mode==='isla') renderMap(); else if(mode==='planeta') renderGalaxy(); else renderHome();
 }
 function finishRound(){
   if(!R||R.done) return;
   clearRound();
   $('#pExplain').hidden=true;
   const p=cur, res={newStar:0,guardian:null,record:false,pass:false,perfect:false};
-  if(R.mode!=='rayo'){
+  if(R.mode!=='rayo'&&R.mode!=='jefe'){
     addCoins(5);
     if(R.okFirst===R.base&&R.base>0){ addCoins(10); p.stats.perfect++; res.perfect=true; }
   }
-  if(R.mode==='isla'){
-    res.need=NEED[R.star];
+  if(R.mode==='isla'||R.mode==='planeta'){
+    const pl=R.mode==='planeta', key=pl?'e'+R.table:R.table;
+    res.need=pl?NEEDP[R.star]:NEED[R.star];
     if(R.okFirst>=res.need){
       res.pass=true;
-      if(R.star>(p.isl[R.table]||0)){ p.isl[R.table]=R.star; res.newStar=R.star; addCoins(10*R.star); }
-      const gid=ISLANDS[R.table].g;
+      if(R.star>(p.isl[key]||0)){ p.isl[key]=R.star; res.newStar=R.star; addCoins(10*R.star); }
+      const gid=pl?PLANETS[R.table].g:ISLANDS[R.table].g;
       if(R.star===3&&!p.pets[gid]){ p.pets[gid]={n:1,xp:0}; res.guardian=gid; }
     }
   }
   if(R.mode==='rayo'){
     res.prev=p.best.rayo;
     if(R.okFirst>p.best.rayo){ p.best.rayo=R.okFirst; res.record=R.okFirst>0; }
+  }
+  if(R.mode==='jefe'&&R.win){
+    p.isl.jefe=Math.max(p.isl.jefe||0,R.level);
+    res.chest=30+10*R.level; addCoins(res.chest); p.eggs++;
+    if(R.level%3===0){ p.geggs++; res.gold=true; }
+    missionEvent(p,'jefewin');
   }
   p.stats.rounds++; p.stats.play+=Date.now()-R.t0;
   markDay(p);
@@ -1236,25 +1579,30 @@ function finishRound(){
   touch(p);
   renderResult(res);
   if(res.guardian) setTimeout(()=>showGuardian(res.guardian),300);
-  else if(res.newStar||res.record||res.perfect){ Sfx.star(); FX.rain(res.newStar===3?200:120); }
+  else if(res.newStar||res.record||res.perfect||R.win){ Sfx.star(); FX.rain(res.newStar===3||R.win?200:120); }
 }
 function renderResult(res){
   const p=cur; let title, sub, top='';
-  if(R.mode==='isla'){
-    const I=ISLANDS[R.table], st=p.isl[R.table]||0;
+  if(R.mode==='isla'||R.mode==='planeta'){
+    const pl=R.mode==='planeta', name=pl?PLANETS[R.table].name:ISLANDS[R.table].name, st=p.isl[pl?'e'+R.table:R.table]||0;
     title=res.pass?(res.newStar?'¡Estrella conseguida!':'¡Muy bien hecho!'):'¡Casi lo tienes!';
-    sub=res.pass?`${R.okFirst} de ${R.base} a la primera en ${I.name}.`:`Has acertado ${R.okFirst} de ${R.base} a la primera. Para esta estrella necesitas ${res.need}. ¡Seguro que la próxima sale!`;
+    sub=res.pass?`${R.okFirst} de ${R.base} a la primera en ${name}.`:`Has acertado ${R.okFirst} de ${R.base} a la primera. Para esta estrella necesitas ${res.need}. ¡Seguro que la próxima sale!`;
     top=`<div class="bigstars">${[1,2,3].map(s=>`<i class="${st>=s?'on':''} ${res.newStar===s?'new':''}" style="${res.newStar===s?'animation-delay:.35s':''}">★</i>`).join('')}</div>`;
   } else if(R.mode==='repaso'){
     title='¡Repaso completado!'; sub=`${R.okFirst} de ${R.base} a la primera. Las que fallas vuelven en el próximo repaso hasta que salgan solas.`;
     top=`<div class="score">${R.okFirst}/${R.base}</div>`;
+  } else if(R.mode==='jefe'){
+    title=R.win?`¡Has vencido a ${R.boss.n}!`:`¡${R.boss.n} se ha escapado!`;
+    sub=R.win?`Le has quitado toda la vida con ${R.okFirst} aciertos. El próximo jefe será más fuerte.`:`Le has dejado con ${R.hp} de ${R.maxHp} de vida. ¡La revancha es tuya!`;
+    top=`<div class="boss-big ${R.win?'ko':''}">${R.boss.e}</div>`;
   } else {
     title=res.record?'¡Nuevo récord!':'¡Buena carrera!';
     sub=res.record?(res.prev>0?`Antes tu récord era ${res.prev}. ¡Lo has superado!`:'Este es tu primer récord. ¡A por más!'):`Tu récord sigue siendo ${p.best.rayo}. ¡Casi!`;
     top=`<div class="score">⚡ ${R.okFirst}</div><div class="sub">aciertos en 60 segundos</div>`;
   }
   const rw=[];
-  rw.push(['🪙',`+${R.coins} monedas`]);
+  if(res.chest) rw.push(['🎁',`Cofre del jefe: +${res.chest} monedas y un huevo${res.gold?', ¡y un huevo dorado ✨!':''}`]);
+  rw.push(['🪙',`+${R.coins} monedas en total`]);
   rw.push(['✨',`+${R.xp} puntos de experiencia`]);
   const ups=R.albumUps[1]+R.albumUps[2]+R.albumUps[3];
   if(ups) rw.push(['📖',`Álbum: ${[R.albumUps[1]?R.albumUps[1]+' 🥉':'',R.albumUps[2]?R.albumUps[2]+' 🥈':'',R.albumUps[3]?R.albumUps[3]+' 🥇':''].filter(Boolean).join('  ')} casillas nuevas`]);
@@ -1262,39 +1610,45 @@ function renderResult(res){
   if(res.perfect) rw.push(['💎','¡Ronda perfecta! +10 🪙']);
   if(res.lvl>R.lvl0){ const L=levelInfo(p.xp); rw.push(['🎉',`¡Subes a nivel ${L.n}: ${L.title}!`]); }
   if(res.pet>R.pet0) rw.push([PET[p.comp].e,`¡${PET[p.comp].n} sube a nivel ${res.pet}!`]);
-  if(res.guardian) rw.push([PET[res.guardian].e,`¡${PET[res.guardian].n}, el guardián, se une a tu equipo!`]);
+  if(res.guardian) rw.push([PET[res.guardian].e,`¡${PET[res.guardian].n} se une a tu equipo!`]);
   if(R.missionDone) rw.push(['📜','¡Misión del día cumplida! +1 🥚']);
   for(const m of res.medals) rw.push([m.ic,`Medalla nueva: ${m.name} (+10 🪙)`]);
   let btns='';
-  if(R.mode==='isla'){
+  if(R.mode==='isla'||R.mode==='planeta'){
     const canNext=res.pass&&R.star<3;
     btns=(canNext?`<button class="btn big sun" data-act="nextStar">Siguiente reto ${'⭐'.repeat(R.star+1)}</button>`:'')+
-      `<button class="btn big ${canNext?'ghost':'leaf'}" data-act="again">${res.pass?'Otra vez':'Volver a intentarlo'}</button><button class="btn ghost" data-act="map">Mapa</button>`;
+      `<button class="btn big ${canNext?'ghost':'leaf'}" data-act="again">${res.pass?'Otra vez':'Volver a intentarlo'}</button>`+
+      (R.mode==='planeta'?`<button class="btn ghost" data-act="galaxy">Galaxia</button>`:`<button class="btn ghost" data-act="map">Mapa</button>`);
+  } else if(R.mode==='jefe'){
+    btns=`<button class="btn big ${R.win?'sun':'leaf'}" data-act="again">${R.win?'Siguiente jefe':'¡Revancha!'}</button><button class="btn ghost" data-act="home">Inicio</button>`;
   } else {
     btns=`<button class="btn big leaf" data-act="again">${R.mode==='rayo'?'Otra carrera':'Otro repaso'}</button><button class="btn ghost" data-act="home">Inicio</button>`;
   }
-  if(p.eggs>0) btns+=`<button class="btn sun" data-act="goHatch">Abrir huevo 🥚 (${p.eggs})</button>`;
-  $('#s-result').innerHTML=`<div class="result"><div style="font-size:4.5rem;line-height:1">${PET[p.comp].e}</div><h1>${title}</h1>${top}<p class="sub">${sub}</p>
+  if(p.eggs>0||p.geggs>0) btns+=`<button class="btn sun" data-act="goHatch">Abrir huevo 🥚 (${p.eggs+p.geggs})</button>`;
+  $('#s-result').innerHTML=`<div class="result"><div style="font-size:4.5rem;line-height:1">${petFig(p.comp,p.acc)}</div><h1>${esc(title)}</h1>${top}<p class="sub">${esc(sub)}</p>
     <div class="rewards">${rw.map((r,i)=>`<div class="rw" style="animation-delay:${0.15+i*0.08}s"><span class="ri">${r[0]}</span><span>${esc(r[1])}</span></div>`).join('')}</div>
     <div class="row">${btns}</div></div>`;
   show('result');
 }
 function showGuardian(id){
-  const g=PET[id];
+  const g=PET[id], cosmic=g.r==='cosmico';
   Sfx.star(); FX.rain(220);
   modal(`<div class="rv-stage"><div class="rays"></div><div class="rv-pet">${g.e}</div></div>
     <div class="fx-title">¡${g.n} se une a tu equipo!</div>
-    <p class="fx-sub">Has dominado la tabla del ${g.t}. El guardián de ${ISLANDS[g.t].name} ya es tu amigo.</p>
+    <p class="fx-sub">${cosmic?`Has dominado la tabla del ${g.t} con ceros. El guardián cósmico de ${PLANETS[g.t].name} ya es tu amigo.`:`Has dominado la tabla del ${g.t}. El guardián de ${ISLANDS[g.t].name} ya es tu amigo.`}</p>
     <div class="row" style="margin-top:16px"><button class="btn big sun" data-act="setCompG" data-id="${id}">Elegir como compi</button><button class="btn big ghost" data-act="close">¡Genial!</button></div>`,{cls:'fxbox',lock:true});
 }
 function again(){
   if(!R) return renderHome();
   if(R.mode==='isla') startIsland(R.table,R.star);
+  else if(R.mode==='planeta') startPlanet(R.table,R.star);
   else if(R.mode==='repaso') startRepaso();
-  else countdown(R.tables);
+  else if(R.mode==='jefe') openJefe();
+  else countdown(R.tables,R.zeros);
 }
 
 /* ================= carrera del rayo ================= */
+let RZ=false;
 function openRayo(){
   const p=cur, started=TABLES.filter(t=>(p.isl[t]||0)>=1);
   if(!RSEL.size) RSEL=new Set(started.length?started:TABLES);
@@ -1305,28 +1659,31 @@ function renderRayoSheet(){
   modal(`<div class="mstack"><div style="font-size:3.4rem;line-height:1">⚡</div><h2>Carrera del rayo</h2>
     <p>Acierta todas las que puedas en 60 segundos. Tu récord: <b>${p.best.rayo}</b>.</p>
     <div class="eyebrow">¿Qué tablas entran?</div>
-    <div class="tchips">${TABLES.map(t=>`<button class="tchip ${RSEL.has(t)?'sel':''}" data-act="rayoT" data-t="${t}">×${t}</button>`).join('')}</div>
+    <div class="tchips">${TABLES.map(t=>`<button class="tchip ${RSEL.has(t)?'sel':''}" data-act="rayoT" data-t="${t}">×${t}</button>`).join('')}
+      <button class="tchip wide ${RZ?'sel':''}" data-act="rayoZ">${RZ?'✅':'➕'} Con ceros (como 40 × 7)</button></div>
     <div class="row"><button class="btn ghost" data-act="rayoAll">Todas</button></div>
     <button class="btn big sun wide" data-act="rayoGo" ${RSEL.size?'':'disabled'}>¡Preparados!</button>
     <button class="btn ghost wide" data-act="close">Cerrar</button></div>`);
 }
-function countdown(tables){
+function countdown(tables,zeros){
   let n=3;
   const stepFn=()=>{
     if(n>0){ modal(`<div class="count">${n}</div>`,{cls:'fxbox',lock:true}); Sfx.tick(); n--; setTimeout(stepFn,700); }
-    else { modal(`<div class="count">¡Ya!</div>`,{cls:'fxbox',lock:true}); Sfx.go(); setTimeout(()=>{ closeModal(); startRayo(tables); },500); }
+    else { modal(`<div class="count">¡Ya!</div>`,{cls:'fxbox',lock:true}); Sfx.go(); setTimeout(()=>{ closeModal(); startRayo(tables,zeros); },500); }
   };
   stepFn();
 }
 
 /* ================= álbum ================= */
+let ALBTAB='base';
 function renderAlbum(){
-  const p=cur;
+  const p=cur, z=ALBTAB==='ceros', cols=z?ZALB:MULTS, cnt=m=>z?zeroCount(p,m):albumCount(p,m);
   const h=`<div class="wrap"><div class="topbar"><button class="icon-btn" data-act="home" aria-label="Inicio">←</button><h1>Mi álbum</h1>
-    <span class="pill">🥉 ${albumCount(p,1)-albumCount(p,2)}</span><span class="pill">🥈 ${albumCount(p,2)-albumCount(p,3)}</span><span class="pill">🥇 ${albumCount(p,3)}</span></div>
-    <p class="hint">Cada casilla es una multiplicación. Al acertarla se vuelve de bronce; si la aciertas varias veces seguidas, pasa a plata y luego a oro. Toca una para verla.</p>
-    <div class="album-wrap"><table class="album"><thead><tr><th>×</th>${MULTS.map(b=>`<th>${b}</th>`).join('')}</tr></thead>
-    <tbody>${TABLES.map(a=>`<tr><th>${a}</th>${MULTS.map(b=>{ const l=lvl(p,a,b); return `<td><button class="cell l${l}" data-act="fact" data-a="${a}" data-b="${b}" aria-label="${a} por ${b}">${l?a*b:'?'}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+    <span class="pill">🥉 ${cnt(1)-cnt(2)}</span><span class="pill">🥈 ${cnt(2)-cnt(3)}</span><span class="pill">🥇 ${cnt(3)}</span></div>
+    <div class="tabs" role="tablist"><button class="tab ${z?'':'on'}" role="tab" aria-selected="${!z}" data-act="albumTab" data-v="base">Tablas · ${albumCount(p,1)}/80</button><button class="tab ${z?'on':''}" role="tab" aria-selected="${z}" data-act="albumTab" data-v="ceros">Con ceros · ${zeroCount(p,1)}/64</button></div>
+    <p class="hint">${z?'Multiplicaciones por decenas, como 4 × 70 u 8 × 30. Se juegan en la Galaxia de los Ceros.':'Cada casilla es una multiplicación. Al acertarla se vuelve de bronce; si la aciertas varias veces seguidas, pasa a plata y luego a oro.'} Toca una para verla.</p>
+    <div class="album-wrap"><table class="album"><thead><tr><th>×</th>${cols.map(b=>`<th>${b}</th>`).join('')}</tr></thead>
+    <tbody>${TABLES.map(a=>`<tr><th>${a}</th>${cols.map(b=>{ const l=lvl(p,a,b); return `<td><button class="cell l${l}" data-act="fact" data-a="${a}" data-b="${b}" aria-label="${a} por ${b}">${l?a*b:'?'}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
     <div class="legend"><span><i class="l0"></i>Por descubrir</span><span><i class="l1"></i>Bronce</span><span><i class="l2"></i>Plata</span><span><i class="l3"></i>Oro</span></div></div>`;
   $('#s-album').innerHTML=h; show('album');
 }
@@ -1341,21 +1698,24 @@ function openFact(a,b){
 /* ================= mascotas ================= */
 function renderPets(){
   const p=cur, comp=PET[p.comp], cp=p.pets[p.comp]||{xp:0}, cl=petLevel(cp.xp), nx=PET_LV[cl]||null;
-  const order=['guardian','comun','rara','epica','legendaria'];
+  const order=['guardian','cosmico','comun','rara','epica','legendaria','brillo'];
   let groups='';
   for(const r of order){
     const list=PETS.filter(x=>x.r===r), owned=list.filter(x=>p.pets[x.id]).length;
     groups+=`<div class="group-t">${RAR[r].pl} <small>${owned}/${list.length} · ${RAR[r].hint}</small></div><div class="petgrid">`+
-      list.map(x=>{ const o=p.pets[x.id]; return o?`<button class="pslot ${x.id===p.comp?'is-comp':''}" style="--rc:${RAR[r].c}" data-act="pet" data-id="${x.id}"><span class="pe">${x.e}</span><b>${esc(x.n)}</b><small>${x.id===p.comp?'⭐ Tu compi':'Nivel '+petLevel(o.xp)}</small></button>`
-        :`<div class="pslot no" style="--rc:rgba(255,255,255,.6)"><span class="pe">${x.e}</span><b>???</b><small>${x.r==='guardian'?'Isla del '+x.t:'Por encontrar'}</small></div>`; }).join('')+`</div>`;
+      list.map(x=>{ const o=p.pets[x.id], rc=RAR[x.shiny?x.base:r].c;
+        return o?`<button class="pslot ${x.id===p.comp?'is-comp':''}" style="--rc:${rc}" data-act="pet" data-id="${x.id}"><span class="pe">${petFig(x.id)}</span><b>${esc(x.n)}</b><small>${x.id===p.comp?'⭐ Tu compi':'Nivel '+petLevel(o.xp)}</small></button>`
+        :`<div class="pslot no" style="--rc:rgba(255,255,255,.6)"><span class="pe">${x.e}</span><b>???</b><small>${x.r==='guardian'?'Isla del '+x.t:x.r==='cosmico'?'Planeta del '+x.t:'Por encontrar'}</small></div>`; }).join('')+`</div>`;
   }
+  const eggs=p.eggs, gold=p.geggs;
   const h=`<div class="wrap"><div class="topbar"><button class="icon-btn" data-act="home" aria-label="Inicio">←</button><h1>Mascotas</h1><span class="pill">🪙 ${p.coins}</span><span class="pill">🐾 ${petCount(p)}/${PETS.length}</span></div>
     <div class="pets-top">
-      <div class="panel comp"><span class="ce">${comp.e}</span><div><div class="eyebrow">Tu compi</div><h2>${esc(comp.n)}</h2><div>Nivel ${cl}</div><small class="muted">${nx?`❤️ ${cp.xp}/${nx} aciertos juntos para el nivel ${cl+1}`:'❤️ ¡Nivel máximo!'}</small></div></div>
-      <div class="panel eggbox"><span class="egg-mini" aria-hidden="true"></span><div class="eb"><div class="eyebrow">Huevos sorpresa</div>
-        <div style="font-family:var(--font-display);font-size:1.4rem">${p.eggs===1?'Tienes 1 huevo':`Tienes ${p.eggs} huevos`}</div>
-        ${p.eggs?`<button class="btn sun" data-act="hatch">Abrir huevo 🥚</button>`:''}
-        <button class="btn sm ${p.eggs?'ghost':'leaf'}" data-act="buyEgg" ${p.coins>=EGG_COST?'':'disabled'}>Comprar huevo · ${EGG_COST} 🪙</button>
+      <div class="panel comp"><span class="ce">${petFig(p.comp,p.acc)}</span><div><div class="eyebrow">Tu compi</div><h2>${esc(comp.n)}</h2><div>Nivel ${cl}</div><small class="muted">${nx?`❤️ ${cp.xp}/${nx} aciertos juntos para el nivel ${cl+1}`:'❤️ ¡Nivel máximo!'}</small></div></div>
+      <div class="panel eggbox"><span class="egg-mini${gold?' gold':''}" aria-hidden="true"></span><div class="eb"><div class="eyebrow">Huevos sorpresa</div>
+        <div style="font-family:var(--font-display);font-size:1.4rem">${eggs===1?'Tienes 1 huevo':`Tienes ${eggs} huevos`}${gold?` y ${gold} ${gold===1?'dorado':'dorados'} ✨`:''}</div>
+        ${gold?`<button class="btn sun" data-act="hatchGold">Abrir huevo dorado ✨</button>`:''}
+        ${eggs?`<button class="btn sun" data-act="hatch">Abrir huevo 🥚</button>`:''}
+        <button class="btn sm ${eggs||gold?'ghost':'leaf'}" data-act="buyEgg" ${p.coins>=EGG_COST?'':'disabled'}>Comprar huevo · ${EGG_COST} 🪙</button>
         ${p.coins<EGG_COST?`<small class="muted">Te faltan ${EGG_COST-p.coins} monedas. ¡Cada acierto suma!</small>`:''}</div></div>
     </div>${groups}</div>`;
   $('#s-pets').innerHTML=h; show('pets');
@@ -1363,30 +1723,38 @@ function renderPets(){
 function openPet(id){
   const x=PET[id], o=cur.pets[id]; if(!x||!o) return;
   const l=petLevel(o.xp);
-  modal(`<div class="mstack" style="text-align:center"><div style="font-size:6rem;line-height:1">${x.e}</div><h2>${esc(x.n)}</h2>
+  modal(`<div class="mstack" style="text-align:center"><div style="font-size:6rem;line-height:1;padding-top:10px">${petFig(id,id===cur.comp?cur.acc:'')}</div><h2>${esc(x.n)}</h2>
     <div><span class="rar" style="--rc:${RAR[x.r].c}">${RAR[x.r].l}</span></div>
     <p>Nivel ${l} · ❤️ ${o.xp} aciertos juntos${o.n>1?` · ¡La has encontrado ${o.n} veces!`:''}</p>
     ${id===cur.comp?'<p><b>Ya es tu compi.</b></p>':`<button class="btn big sun wide" data-act="setComp" data-id="${id}">Elegir como compi</button>`}
     <button class="btn ghost wide" data-act="close">Cerrar</button></div>`);
 }
-function rollPet(p){
+function rollPet(p,gold){
   const r=Math.random()*100;
   const rar=r<3?'legendaria':r<15?'epica':r<45?'rara':'comun';
-  const list=PETS.filter(x=>x.r===rar), unowned=list.filter(x=>!p.pets[x.id]);
-  const ch=(unowned.length&&Math.random()<0.75)?pick(unowned):pick(list);
+  const list=PETS.filter(x=>x.r===rar);
+  let ch;
+  if(gold||Math.random()<0.07){
+    const sl=list.map(x=>PET[x.id+'_s']), un=sl.filter(x=>!p.pets[x.id]);
+    ch=(un.length&&Math.random()<0.8)?pick(un):pick(sl);
+  } else {
+    const un=list.filter(x=>!p.pets[x.id]);
+    ch=(un.length&&Math.random()<0.75)?pick(un):pick(list);
+  }
   const isNew=!p.pets[ch.id];
   if(isNew) p.pets[ch.id]={n:1,xp:0}; else { p.pets[ch.id].n++; p.pets[ch.id].xp+=20; }
   p.stats.hatched++;
   return{pet:ch,isNew};
 }
-function openHatch(){
-  if(!cur||cur.eggs<1) return;
-  cur.eggs--; const res=rollPet(cur); const medals=checkMedals(cur); touch(cur);
+function openHatch(gold){
+  if(!cur) return;
+  if(gold){ if(cur.geggs<1) return; cur.geggs--; } else { if(cur.eggs<1) return; cur.eggs--; }
+  const res=rollPet(cur,gold); const medals=checkMedals(cur); touch(cur);
   H={taps:0,res,medals};
   modal(`<div class="fx-title">¡Toca el huevo 3 veces!</div>
-    <button class="egg" id="egg" data-act="eggTap" aria-label="Huevo sorpresa">
+    <button class="egg${gold?' gold':''}" id="egg" data-act="eggTap" aria-label="Huevo sorpresa">
       <svg viewBox="0 0 180 226" aria-hidden="true"><path class="k1" d="M30 96 L58 108 L48 124 L76 132"/><path class="k2" d="M150 80 L128 98 L144 110 L118 126"/><path class="k3" d="M62 166 L86 152 L96 170 L124 156"/></svg>
-    </button><p class="fx-sub" id="eggHint">¿Qué habrá dentro?</p>`,{cls:'fxbox',lock:true});
+    </button><p class="fx-sub" id="eggHint">${gold?'¡Dentro hay una mascota brillante!':'¿Qué habrá dentro?'}</p>`,{cls:'fxbox',lock:true});
 }
 function eggTap(){
   if(!H||H.taps>=3) return;
@@ -1398,15 +1766,34 @@ function eggTap(){
 }
 function revealPet(){
   if(!H) return; const {pet,isNew}=H.res, medals=H.medals;
-  Sfx.hatch(); FX.burst(innerWidth/2,innerHeight/2,pet.r==='legendaria'?160:90,1.3);
-  modal(`<div class="rv-stage"><div class="rays"></div><div class="rv-pet">${pet.e}</div></div>
+  Sfx.hatch(); FX.burst(innerWidth/2,innerHeight/2,pet.r==='legendaria'||pet.shiny?160:90,1.3);
+  modal(`<div class="rv-stage"><div class="rays"></div><div class="rv-pet">${petFig(pet.id)}</div></div>
     <div><span class="rar" style="--rc:${RAR[pet.r].c}">${RAR[pet.r].l}</span></div>
     <div class="fx-title" style="margin-top:10px">${esc(pet.n)}</div>
     <p class="fx-sub">${isNew?'¡Nueva mascota para tu colección!':`¡Ya la tenías! ${esc(pet.n)} gana +20 ❤️ y se hace más fuerte.`}</p>
     ${medals.map(m=>`<p class="fx-sub">${m.ic} Medalla nueva: ${esc(m.name)} (+10 🪙)</p>`).join('')}
     <div class="row" style="margin-top:16px">${pet.id!==cur.comp?`<button class="btn sun big" data-act="setComp" data-id="${pet.id}">Elegir como compi</button>`:''}
-    ${cur.eggs>0?`<button class="btn leaf big" data-act="hatch">Otro huevo (${cur.eggs})</button>`:''}<button class="btn ghost" data-act="hatchDone">Seguir</button></div>`,{cls:'fxbox',lock:true});
+    ${cur.geggs>0?`<button class="btn leaf big" data-act="hatchGold">Otro dorado (${cur.geggs})</button>`:cur.eggs>0?`<button class="btn leaf big" data-act="hatch">Otro huevo (${cur.eggs})</button>`:''}<button class="btn ghost" data-act="hatchDone">Seguir</button></div>`,{cls:'fxbox',lock:true});
   H=null;
+}
+
+/* ================= tienda ================= */
+function renderShop(){
+  const p=cur; markSeen('tienda'); applySkin();
+  const skin=p.skin&&SKINS[p.skin]?p.skin:'mar';
+  const skinCard=id=>{ const s=SKINS[id], own=id==='mar'||!!p.items['skin_'+id], on=skin===id;
+    return `<div class="item ${on?'on':''}"><span class="swatch" style="background:linear-gradient(135deg,${s.sw[0]},${s.sw[1]})"></span><b>${s.n}</b>
+      ${on?'<span class="tag">✅ Puesto</span>':own?`<button class="btn leaf" data-act="useSkin" data-id="${id}">Poner</button>`:`<button class="btn sun" data-act="buySkin" data-id="${id}" ${p.coins>=s.price?'':'disabled'}>${s.price} 🪙</button>`}</div>`; };
+  const accCard=id=>{ const a=ACC[id], own=!!p.items['acc_'+id], on=p.acc===id;
+    return `<div class="item ${on?'on':''}"><span class="prev">${petFig(p.comp,id)}</span><b>${a.n}</b>
+      ${on?`<button class="btn ghost" data-act="accOff">Quitar</button>`:own?`<button class="btn leaf" data-act="useAcc" data-id="${id}">Poner</button>`:`<button class="btn sun" data-act="buyAcc" data-id="${id}" ${p.coins>=a.price?'':'disabled'}>${a.price} 🪙</button>`}</div>`; };
+  const h=`<div class="wrap"><div class="topbar"><button class="icon-btn" data-act="home" aria-label="Inicio">←</button><h1>Tienda</h1><span class="pill">🪙 ${p.coins}</span></div>
+    <p class="hint">Gana monedas acertando y gástalas aquí. Lo que compras es tuyo para siempre y lo puedes cambiar cuando quieras.</p>
+    <section class="shop-sec"><div class="group-t">🎨 Colores del juego</div><div class="shop-grid">${Object.keys(SKINS).map(skinCard).join('')}</div></section>
+    <section class="shop-sec"><div class="group-t">🎩 Adornos para ${esc(PET[p.comp].n)}</div><div class="shop-grid">${Object.keys(ACC).map(accCard).join('')}</div></section>
+    <section class="shop-sec"><div class="group-t">✨ Huevo dorado</div><div class="shop-grid"><div class="item"><span class="egg-mini gold" aria-hidden="true"></span><b>Siempre trae una mascota brillante</b><button class="btn sun" data-act="buyGold" ${p.coins>=GOLD_EGG?'':'disabled'}>${GOLD_EGG} 🪙</button></div></div></section></div>`;
+  const el=$('#s-shop'), y=screen==='shop'?el.scrollTop:0;
+  el.innerHTML=h; show('shop'); el.scrollTop=y;
 }
 
 /* ================= medallas ================= */
@@ -1434,29 +1821,37 @@ function renderParents(){
     return;
   }
   const s=p.stats, acc=s.ans?Math.round(s.ok/s.ans*100):0, mins=Math.round(s.play/60000), avg=s.ok?(s.ms/s.ok/1000).toFixed(1):'–';
+  const f=focusTables(p);
+  const accOf=(t,cols)=>{ let c=0,w=0; for(const b of cols){ const x=p.facts[fk(t,b)]; if(x){ c+=x.c; w+=x.w; } } return c+w?Math.round(c/(c+w)*100):null; };
   const rows=TABLES.map(t=>{
     let c=0,w=0,ms=0,n=0,gold=0;
-    for(const b of MULTS){ const f=p.facts[fk(t,b)]; if(f){ c+=f.c; w+=f.w; if(f.ms){ ms+=f.ms; n++; } if(f.l>=3) gold++; } }
-    const a=c+w?Math.round(c/(c+w)*100):null;
+    for(const b of MULTS){ const x=p.facts[fk(t,b)]; if(x){ c+=x.c; w+=x.w; if(x.ms){ ms+=x.ms; n++; } if(x.l>=3) gold++; } }
+    const a=c+w?Math.round(c/(c+w)*100):null, z=accOf(t,ZALB);
     const col=a==null?'#cfd8df':a>=85?'var(--leaf)':a>=65?'var(--sun)':'var(--coral)';
-    return `<tr><td><b>×${t}</b></td><td style="width:40%"><div class="accbar"><i style="width:${a||0}%;background:${col}"></i></div></td><td>${a==null?'Sin jugar':a+' %'}</td><td>${n?(ms/n/1000).toFixed(1)+' s':'–'}</td><td>${gold}/10</td><td>${'⭐'.repeat(p.isl[t]||0)||'–'}</td></tr>`;
+    return `<tr${f.includes(t)?' class="focus"':''}><td><b>×${t}</b>${f.includes(t)?' 🎯':''}</td><td style="width:34%"><div class="accbar"><i style="width:${a||0}%;background:${col}"></i></div></td><td>${a==null?'Sin jugar':a+' %'}</td><td>${n?(ms/n/1000).toFixed(1)+' s':'–'}</td><td>${gold}/10</td><td>${'⭐'.repeat(p.isl[t]||0)||'–'}</td><td>${z==null?'–':z+' %'}</td></tr>`;
   }).join('');
-  const hard=Object.entries(p.facts).map(([k,f])=>({k,f,r:f.w/Math.max(1,f.c+f.w)})).filter(x=>x.f.w>0).sort((a,b)=>b.r-a.r||b.f.w-a.f.w).slice(0,10);
+  const hard=Object.entries(p.facts).map(([k,x])=>({k,x,r:x.w/Math.max(1,x.c+x.w)})).filter(o=>o.x.w>0).sort((a,b)=>b.r-a.r||b.x.w-a.x.w).slice(0,10);
   const lastDays=[]; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); lastDays.push(d); }
   const dayNames=['D','L','M','X','J','V','S'];
   h+=`<div class="panel"><h2 style="margin-bottom:12px">${esc(p.avatar)} ${esc(p.name)}</h2><div class="kpis">
       <div class="kpi"><b>${s.ans}</b><small>respuestas</small></div><div class="kpi"><b>${acc} %</b><small>aciertos</small></div>
       <div class="kpi"><b>${avg} s</b><small>por acierto</small></div><div class="kpi"><b>${mins} min</b><small>jugados</small></div>
-      <div class="kpi"><b>${s.rounds}</b><small>rondas</small></div><div class="kpi"><b>${streak(p)} / ${s.bestStreak}</b><small>racha actual / mejor</small></div></div>
+      <div class="kpi"><b>${s.rounds}</b><small>rondas</small></div><div class="kpi"><b>${streak(p)} / ${s.bestStreak}</b><small>racha actual / mejor</small></div>
+      <div class="kpi"><b>${planetStars(p)}/24</b><small>estrellas de la Galaxia</small></div><div class="kpi"><b>${p.isl.jefe||0}</b><small>jefes vencidos</small></div></div>
       <div style="margin-top:14px" class="chips">${lastDays.map(d=>`<span class="chip" style="${p.days.includes(fmtDay(d))?'background:var(--leaf);color:#fff':''}">${dayNames[d.getDay()]} ${d.getDate()}</span>`).join('')}</div></div>
-    <div class="panel"><h2 style="margin-bottom:8px">Por tabla</h2><div class="ovx"><table class="ttable"><thead><tr><th>Tabla</th><th>Acierto</th><th></th><th>Tiempo</th><th>Oro</th><th>Estrellas</th></tr></thead><tbody>${rows}</tbody></table></div></div>
-    <div class="panel"><h2 style="margin-bottom:8px">Las que más cuestan</h2>${hard.length?`<div class="chips">${hard.map(x=>{ const [a,b]=x.k.split('x'); return `<span class="chip">${a} × ${b} = ${a*b} · ${x.f.w} ${x.f.w===1?'fallo':'fallos'} de ${x.f.c+x.f.w}</span>`; }).join('')}</div><p class="muted">El Repaso mágico saca más a menudo estas multiplicaciones.</p>`:'<p class="muted">Todavía no hay fallos registrados.</p>'}</div>
+    <div class="panel" style="display:grid;gap:10px"><h2>Tablas a reforzar 🎯</h2>
+      <p class="muted" style="margin:0">Las batallas, el Repaso mágico y la misión de la tabla las sacan mucho más. ${p.focus?'Las has elegido tú.':`Ahora están en automático: ${focusText(f)}, las que más le cuestan por aciertos y rapidez.`} Toca para elegirlas tú.</p>
+      <div class="tchips">${TABLES.map(t=>`<button class="tchip ${f.includes(t)?'sel':''}" data-act="focusT" data-t="${t}">×${t}</button>`).join('')}</div>
+      ${p.focus?'<div class="row" style="justify-content:flex-start"><button class="btn ghost sm" data-act="focusAuto">Volver a automático</button></div>':''}</div>
+    <div class="panel"><h2 style="margin-bottom:8px">Por tabla</h2><div class="ovx"><table class="ttable"><thead><tr><th>Tabla</th><th>Acierto</th><th></th><th>Tiempo</th><th>Oro</th><th>Islas</th><th>Ceros</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+    <div class="panel"><h2 style="margin-bottom:8px">Las que más cuestan</h2>${hard.length?`<div class="chips">${hard.map(o=>{ const [a,b]=o.k.split('x'); return `<span class="chip">${a} × ${b} = ${a*b} · ${o.x.w} ${o.x.w===1?'fallo':'fallos'} de ${o.x.c+o.x.w}</span>`; }).join('')}</div><p class="muted">El Repaso mágico y las batallas sacan más a menudo estas multiplicaciones.</p>`:'<p class="muted">Todavía no hay fallos registrados.</p>'}</div>
     <div class="panel" style="display:grid;gap:10px"><h2>Ajustes</h2>
       <button class="toggle" data-act="sound"><span>Sonidos</span><span class="sw ${p.set.sound?'on':''}"></span></button>
       <button class="toggle" data-act="voice"><span>Leer cada pregunta en voz alta</span><span class="sw ${p.set.voice?'on':''}"></span></button>
       <p class="muted" style="margin:4px 0 0">${S.synced&&!S.readOnly?`El progreso se guarda en la nube del juego y lo comparten todos los dispositivos con permiso de edición, aunque se juegue en dos a la vez. Dispositivos que han jugado con este perfil: ${Math.max(1,Object.keys(S.remoteAportes[p.id]||{}).length)}.`:'El progreso se guarda solo en este dispositivo.'}</p>
       <div id="delZone"><button class="btn ghost" data-act="delAsk">Borrar el perfil de ${esc(p.name)}</button></div></div></div>`;
-  $('#s-parents').innerHTML=h; show('parents');
+  const el=$('#s-parents'), y=screen==='parents'?el.scrollTop:0;
+  el.innerHTML=h; show('parents'); el.scrollTop=y;
 }
 function deletePlayer(){
   const id=cur.id;
@@ -1470,6 +1865,13 @@ function deletePlayer(){
 }
 
 /* ================= acciones ================= */
+function buy(price,itemKey,apply,msg){
+  if(cur.coins<price) return;
+  cur.coins-=price; cur.items[itemKey]=Date.now(); apply();
+  const m=checkMedals(cur); touch(cur);
+  Sfx.star(); FX.burst(innerWidth/2,innerHeight/3,70); toast(msg); medalToast(m);
+  renderShop();
+}
 const ACT={
   newPlayer(){ NEW={step:1,name:'',avatar:AVATARS[0],starter:null}; renderNew(); },
   pickPlayer(d){ selectPlayer(d.id); },
@@ -1484,24 +1886,42 @@ const ACT={
   island(d){ openIsland(+d.t); },
   play(d){ startIsland(+d.t,+d.s); },
   locked(){ toast('🔒 Primero consigue la estrella anterior'); },
+  galaxy(){ closeModal(); renderGalaxy(); },
+  planet(d){ openPlanet(+d.t); },
+  playP(d){ startPlanet(+d.t,+d.s); },
+  lockedP(d){ toast(`🔒 Primero gana una estrella en la isla del ${d.t}`); },
+  jefe(){ openJefe(); },
+  jefeGo(){ startJefe(); },
   repaso(){ startRepaso(); },
   rayo(){ openRayo(); },
   rayoT(d){ const t=+d.t; if(RSEL.has(t)) RSEL.delete(t); else RSEL.add(t); renderRayoSheet(); },
   rayoAll(){ RSEL=new Set(TABLES); renderRayoSheet(); },
-  rayoGo(){ if(RSEL.size) countdown([...RSEL].sort((a,b)=>a-b)); },
+  rayoZ(){ RZ=!RZ; renderRayoSheet(); },
+  rayoGo(){ if(RSEL.size) countdown([...RSEL].sort((a,b)=>a-b),RZ); },
   album(){ renderAlbum(); },
+  albumTab(d){ ALBTAB=d.v==='ceros'?'ceros':'base'; renderAlbum(); },
   fact(d){ openFact(+d.a,+d.b); },
   pets(){ renderPets(); },
   pet(d){ openPet(d.id); },
-  setComp(d){ cur.comp=d.id; touch(cur); closeModal(); toast(`${PET[d.id].e} ${PET[d.id].n} es tu nuevo compi`); if(screen==='pets') renderPets(); else if(screen==='home') renderHome(); },
+  setComp(d){ cur.comp=d.id; touch(cur); closeModal(); toast(`${PET[d.id].e} ${PET[d.id].n} es tu nuevo compi`); if(screen==='pets') renderPets(); else if(screen==='home') renderHome(); else if(screen==='shop') renderShop(); },
   setCompG(d){ cur.comp=d.id; touch(cur); closeModal(); toast(`${PET[d.id].e} ${PET[d.id].n} es tu nuevo compi`); },
   buyEgg(){ if(cur.coins<EGG_COST) return; cur.coins-=EGG_COST; cur.eggs++; touch(cur); Sfx.coin(); renderPets(); toast('🥚 ¡Huevo comprado!'); },
-  hatch(){ openHatch(); },
-  goHatch(){ closeModal(); renderPets(); openHatch(); },
+  hatch(){ openHatch(false); },
+  hatchGold(){ openHatch(true); },
+  goHatch(){ closeModal(); renderPets(); openHatch(cur.geggs>0&&cur.eggs<1); },
   eggTap(){ eggTap(); },
-  hatchDone(){ closeModal(); if(screen==='pets') renderPets(); else if(screen==='home') renderHome(); else if(screen==='result') renderPets(); },
+  hatchDone(){ closeModal(); if(screen==='pets'||screen==='result') renderPets(); else if(screen==='home') renderHome(); else if(screen==='shop') renderShop(); },
+  shop(){ renderShop(); },
+  buySkin(d){ const s=SKINS[d.id]; if(s) buy(s.price,'skin_'+d.id,()=>{ cur.skin=d.id; },`🎨 ¡Nuevo tema: ${s.n}!`); },
+  useSkin(d){ cur.skin=d.id; touch(cur); renderShop(); },
+  buyAcc(d){ const a=ACC[d.id]; if(a) buy(a.price,'acc_'+d.id,()=>{ cur.acc=d.id; },`${a.e} ¡${a.n} para ${PET[cur.comp].n}!`); },
+  useAcc(d){ cur.acc=d.id; touch(cur); renderShop(); },
+  accOff(){ cur.acc=''; touch(cur); renderShop(); },
+  buyGold(){ if(cur.coins<GOLD_EGG) return; cur.coins-=GOLD_EGG; cur.geggs++; touch(cur); Sfx.coin(); renderShop(); openHatch(true); },
   medals(){ renderMedals(); },
   parents(){ S.parentOk=false; renderParents(); },
+  focusT(d){ const t=+d.t, f=new Set(focusTables(cur)); if(f.has(t)) f.delete(t); else f.add(t); cur.focus=[...f].sort((a,b)=>a-b).join(','); touch(cur); renderParents(); },
+  focusAuto(){ cur.focus=''; touch(cur); renderParents(); },
   sound(){ cur.set.sound=!cur.set.sound; touch(cur); if(screen==='parents') renderParents(); else renderHome(); },
   voice(){ cur.set.voice=!cur.set.voice; touch(cur); renderParents(); },
   key(d){ typeKey(d.k); },
@@ -1512,7 +1932,7 @@ const ACT={
   quitYes(){ doQuit(); },
   close(){ closeModal(); },
   again(){ again(); },
-  nextStar(){ if(R) startIsland(R.table,R.star+1); },
+  nextStar(){ if(R) (R.mode==='planeta'?startPlanet:startIsland)(R.table,R.star+1); },
   petTap(d,el){ petTap(el); },
   delAsk(){ $('#delZone').innerHTML=`<p style="margin:0 0 10px"><b>Se borrarán todas las estrellas, mascotas y medallas de ${esc(cur.name)}.</b> No se puede deshacer.</p><div class="row" style="justify-content:flex-start"><button class="btn" data-act="delYes">Sí, borrar</button><button class="btn ghost" data-act="delNo">Cancelar</button></div>`; },
   delNo(){ renderParents(); },
@@ -1553,3 +1973,4 @@ const hot=window.claude&&window.claude.hot;
 if(hot&&typeof hot.ready==='function') hot.ready(start); else start((hot&&hot.data)||{});
 })();
 </script>
+</body></html>
