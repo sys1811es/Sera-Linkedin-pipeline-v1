@@ -673,7 +673,7 @@ const EXAM_N=20;
 const GRADES=[
   {min:10,l:'Matrícula de honor',coins:100,egg:'oro',dip:true},
   {min:9,l:'Sobresaliente',coins:60,egg:'oro',dip:true},
-  {min:7,l:'Notable',coins:40,egg:'normal'},
+  {min:8,l:'Notable',coins:40,egg:'normal'},
   {min:6,l:'Bien',coins:25},
   {min:5,l:'Suficiente',coins:15},
   {min:0,l:'Insuficiente',coins:5}
@@ -788,7 +788,7 @@ const MEDALS=[
   {id:'shiny10',ic:'💫',name:'Colección brillante',desc:'Reúne 10 mascotas brillantes',test:p=>shinyCount(p)>=10},
   {id:'cg8',ic:'🌌',name:'Galaxia completa',desc:'Los 8 guardianes cósmicos son tus amigos',test:p=>cosmicOwned(p)>=8},
   {id:'ex1',ic:'📝',name:'Primer examen',desc:'Haz tu primer examen',test:p=>maxNota(p)!=null||Object.keys(p.items).some(k=>k.startsWith('ex_'))},
-  {id:'ex7',ic:'📘',name:'Notable',desc:'Saca un 7 o más en un examen',test:p=>(maxNota(p)||0)>=7},
+  {id:'ex7',ic:'📘',name:'Notable',desc:'Saca un 8 o más en un examen',test:p=>(maxNota(p)||0)>=8},
   {id:'ex9',ic:'🎓',name:'Sobresaliente',desc:'Saca un 9 o más en un examen',test:p=>(maxNota(p)||0)>=9},
   {id:'ex10',ic:'🔟',name:'Matrícula de honor',desc:'Saca un 10 en un examen',test:p=>(maxNota(p)||0)>=10},
   {id:'dipall',ic:'🎖️',name:'Diploma de todas las tablas',desc:'Un 9 o más en el examen de todas las tablas',test:p=>!!p.items.dip_all}
@@ -1883,8 +1883,8 @@ function openExam(){
     <div class="prizes"><div class="eyebrow">Premios según la nota</div>
       <div><b>10</b><span>Matrícula de honor</span><em>100 🪙 + huevo dorado ✨ + diploma 🎓</em></div>
       <div><b>9–9,5</b><span>Sobresaliente</span><em>60 🪙 + huevo dorado ✨ + diploma 🎓</em></div>
-      <div><b>7–8,5</b><span>Notable</span><em>40 🪙 + huevo 🥚</em></div>
-      <div><b>6–6,5</b><span>Bien</span><em>25 🪙</em></div>
+      <div><b>8–8,5</b><span>Notable</span><em>40 🪙 + huevo 🥚</em></div>
+      <div><b>6–7,5</b><span>Bien</span><em>25 🪙</em></div>
       <div><b>5–5,5</b><span>Suficiente</span><em>15 🪙</em></div>
       <div><b>0–4,5</b><span>Insuficiente</span><em>5 🪙 y repasamos los fallos</em></div>
       <p class="muted" style="margin:4px 0 0">El huevo de cada examen se gana una vez al día. Un 10 en el de todas las tablas desbloquea el tema Oro de matrícula.</p></div>
